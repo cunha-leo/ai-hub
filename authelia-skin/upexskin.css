@@ -1,24 +1,24 @@
 /* UpexFlow skin para o Authelia (login + 2FA). So CSS: se este arquivo falhar, o Authelia segue funcionando com o visual padrao. */
-html[data-theme],html{
-  --background:#0d100e;--foreground:#e7dfd7;
-  --card:#171a16;--card-foreground:#e7dfd7;
-  --popover:#171a16;--popover-foreground:#e7dfd7;
-  --primary:#c67a53;--primary-foreground:#0d100e;
-  --secondary:#d2c1b1;--secondary-foreground:#0d100e;
-  --muted:#23241f;--muted-foreground:#aaa198;
-  --accent:#23241f;--accent-foreground:#e7dfd7;
-  --border:rgba(225,213,201,.16);--input:rgba(225,213,201,.16);
-  --ring:#c67a53;--radius:.9rem;
+html:root,html[data-theme=dark],html[data-theme=grey],html[data-theme=oled]{
+  --background:#0d100e!important;--foreground:#e7dfd7!important;
+  --card:#171a16!important;--card-foreground:#e7dfd7!important;
+  --popover:#171a16!important;--popover-foreground:#e7dfd7!important;
+  --primary:#c67a53!important;--primary-foreground:#0d100e!important;
+  --secondary:#d2c1b1!important;--secondary-foreground:#0d100e!important;
+  --muted:#23241f!important;--muted-foreground:#aaa198!important;
+  --accent:#23241f!important;--accent-foreground:#e7dfd7!important;
+  --border:rgba(225,213,201,.16)!important;--input:rgba(225,213,201,.16)!important;
+  --ring:#c67a53!important;--radius:.9rem!important;
 }
-html[data-theme=light]{
-  --background:#f5f0e9;--foreground:#1c1a17;
-  --card:#fffaf3;--card-foreground:#1c1a17;
-  --popover:#fffaf3;--popover-foreground:#1c1a17;
-  --primary:#a85a35;--primary-foreground:#fffaf3;
-  --secondary:#6b5a4c;--secondary-foreground:#fffaf3;
-  --muted:#ece4d9;--muted-foreground:#6f655b;
-  --accent:#ece4d9;--accent-foreground:#1c1a17;
-  --border:rgba(60,45,30,.18);--input:rgba(60,45,30,.18);--ring:#a85a35;
+html:root[data-theme=light]{
+  --background:#f5f0e9!important;--foreground:#1c1a17!important;
+  --card:#fffaf3!important;--card-foreground:#1c1a17!important;
+  --popover:#fffaf3!important;--popover-foreground:#1c1a17!important;
+  --primary:#a85a35!important;--primary-foreground:#fffaf3!important;
+  --secondary:#6b5a4c!important;--secondary-foreground:#fffaf3!important;
+  --muted:#ece4d9!important;--muted-foreground:#6f655b!important;
+  --accent:#ece4d9!important;--accent-foreground:#1c1a17!important;
+  --border:rgba(60,45,30,.18)!important;--input:rgba(60,45,30,.18)!important;--ring:#a85a35!important;
 }
 body{
   font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif!important;
