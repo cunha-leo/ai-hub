@@ -37,7 +37,7 @@ body{
   box-shadow:0 24px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(198,122,83,.06)!important;
   backdrop-filter:blur(8px);
 }
-img.w-16{width:120px!important;height:120px!important;border-radius:0!important;object-fit:contain}
+img.w-16{width:170px!important;height:170px!important;border-radius:0!important;object-fit:contain}
 h5.text-2xl{letter-spacing:-.01em;font-weight:600!important}
 /* campos */
 input{
