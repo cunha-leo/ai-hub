@@ -217,7 +217,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')d.classList.
 def sidebar(active, rel):
     def link(href, icon, label, key=None, ext=False, extra=""):
         on = " on" if key and key == active else ""
-        tgt = ' target="upex-tool" rel="noopener"' if ext else ""
+        tgt = ' target="_blank" rel="noopener"' if ext else ""
         mark = '<span class="ext">↗</span>' if ext and not extra else extra
         return f'<a class="sl{on}" href="{href}" title="{html.escape(label)}"{tgt}>{ico(icon)}<span>{html.escape(label)}</span>{mark}</a>'
     lib = [("Protótipos", "proto"), ("Mapas", "map"), ("Banco", "db"), ("Documentos", "doc")]
@@ -227,7 +227,6 @@ def sidebar(active, rel):
     parts += [link(f"{rel}biblioteca.html#{n}", i, n) for n, i in lib]
     parts.append('<div class="sgroup">Ferramentas</div>')
     for f in FERRAMENTAS:
-        if f['nome']=='Login único': continue
         dot = f'<span class="dot{"" if f["unico"] else " own"}" title="{"Login único" if f["unico"] else "Login próprio"}"></span>'
         parts.append(link(f["url"], f["ico"], f["nome"], ext=True, extra=dot))
     parts.append('<div class="sgroup">Sites UpexFlow</div>')
@@ -278,7 +277,7 @@ def card_svc(s, unico=None):
     if unico is not None:
         badge = f'<span class="badge {"u" if unico else ""}">{"Login único" if unico else "Login próprio"}</span>'
     return f"""<article class="card svc"><div class="top"><div class="ib">{ico(s['ico'], 22)}</div><h3>{html.escape(s['nome'])}</h3>{badge}</div>
-<p>{html.escape(s['desc'])}</p><div class="cact"><a class="btn primary" href="{s['url']}" target="upex-tool" rel="noopener">Abrir ↗</a></div></article>"""
+<p>{html.escape(s['desc'])}</p><div class="cact"><a class="btn primary" href="{s['url']}" target="_blank" rel="noopener">Abrir ↗</a></div></article>"""
 
 
 # ---------------------------------------------------------------- build
