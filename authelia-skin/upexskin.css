@@ -65,3 +65,7 @@ a{color:var(--primary)}
   .rounded-\[10px\].border{animation:upx-in .35s ease-out both}
   @keyframes upx-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+/* relogio do codigo (2FA): tons do selo em vez de preto e branco */
+svg[viewBox="0 0 26 26"] circle:nth-child(1){stroke:var(--primary)!important}
+svg[viewBox="0 0 26 26"] circle:nth-child(2){fill:var(--card)!important}
+svg[viewBox="0 0 26 26"] circle:nth-child(3){stroke:var(--primary)!important}
