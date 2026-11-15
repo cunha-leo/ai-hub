@@ -73,3 +73,18 @@ curl -sk -o /dev/null -w "%{http_code}\n" https://deepseek.upexflow.com/ # 302 (
 ```
 
 Fluxo esperado: login → 2FA (TOTP/passkey) → app carrega.
+
+## 7. Biblioteca privada `docs` (docs.upexflow.com)
+
+Site estático (nginx) com os HTMLs visuais finais do CRM/Hub e a documentação, atrás do mesmo login único. Código em [`../docs-site/`](../docs-site/).
+
+1. **DNS (Hostinger):** registro `A` `docs` → `72.61.2.64`.
+2. **EasyPanel:** no projeto `ai-hub`, criar serviço **App** chamado `docs`, source **GitHub** `cunha-leo/ai-hub`, build **Dockerfile** com *build path* `docs-site`. Porta 80.
+3. **NÃO criar domínio no EasyPanel e REMOVER o domínio `*.easypanel.host` que ele gera sozinho** — esse caminho não passa pelo Authelia e deixaria a biblioteca pública. A única entrada é o Traefik (passo 4).
+4. **Traefik:** copiar o `traefik/dsh.yaml` atualizado para `/etc/easypanel/traefik/config/` (já tem os routers `http-docs`/`https-docs` com `authelia-forward`; alias do swarm `ai-hub-docs`).
+5. **Authelia** (`/root/authelia/config/configuration.yml`, fora do Git): fazer backup, adicionar a regra `docs.upexflow.com` com `two_factor` (ver `authelia/configuration.example.yml`) e, se quiser cair na biblioteca depois do login, trocar `default_redirection_url` para `https://docs.upexflow.com`. Aplicar com `docker service update --force ai-hub_authelia`.
+6. **Tema do login:** criar `/root/authelia/config/assets/` com `logo.png` e `favicon.ico` (de `authelia/assets/`) e ativar `server.asset_path: /config/assets`.
+7. **Validar:** `curl -sk -o /dev/null -w "%{http_code}\n" https://docs.upexflow.com/` → `302` (login); depois do login + 2FA a biblioteca abre.
+
+Atualizar o conteúdo: editar `docs-site/src/`, rodar `python3 docs-site/tools/build.py`, commitar `docs-site/public/` e fazer redeploy do serviço `docs`.
+

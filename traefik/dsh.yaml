@@ -40,6 +40,22 @@ http:
       tls:
         certResolver: letsencrypt
       service: dsh
+    http-docs:
+      entryPoints:
+        - http
+      rule: 'Host(`docs.upexflow.com`)'
+      middlewares:
+        - redirect-to-https
+      service: docs
+    https-docs:
+      entryPoints:
+        - https
+      rule: 'Host(`docs.upexflow.com`)'
+      middlewares:
+        - authelia-forward
+      tls:
+        certResolver: letsencrypt
+      service: docs
   services:
     authelia:
       loadBalancer:
@@ -49,3 +65,7 @@ http:
       loadBalancer:
         servers:
           - url: http://ai-hub-dsh:3080
+    docs:
+      loadBalancer:
+        servers:
+          - url: http://ai-hub-docs:80

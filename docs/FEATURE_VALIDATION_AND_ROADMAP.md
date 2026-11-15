@@ -19,7 +19,8 @@
 | Clone do repo na VPS | ✅ **feito** | `/root/ai-hub`, identidade git configurada, pull/push OK |
 | Ambiente remoto (Remote-SSH) | ✅ **feito** | host `upexflow-vps`; extensões + chaves DeepSeek ativas na VPS |
 | LiteLLM (telemetria/controle central de APIs) | 🔍 **analisado / opcional** | lugar único p/ telemetria e gestão de chaves no ecossistema; **não é requisito** do Harness |
-| Tema customizado do Authelia | ⬜ **futuro** | logo UpexFlow + CSS |
+| Tema customizado do Authelia | 🟡 **preparado** | logo + favicon UpexFlow em `authelia/assets/` (falta aplicar na VPS); CSS de cores é opcional/futuro |
+| Biblioteca privada `docs` | 🟡 **preparada (aguarda deploy)** | `docs-site/` (nginx estático) + rota Traefik + regra Authelia; ver `DEPLOY.md` §7 |
 | Multi-provedor no Harness | 🔍 **possível nativo** | dsh-llm-pi-ai (catálogo pi-ai): anthropic/openai/google/…; basta perfis `llm-pi-ai:` + chaves + seleção de modelo na mesma sessão |
 
 ---
@@ -36,7 +37,8 @@
 
 ### Médio prazo (opcional)
 5. [ ] **LiteLLM na VPS (telemetria/controle central)** — lugar único para ver telemetria e controlar APIs no ecossistema; **opcional**, pois o Harness já roteia multi-provedor nativamente.
-6. [ ] **Tema do Authelia** — logo e CSS da UpexFlow na tela de login (reversível, baixo risco).
+6. [ ] **Tema do Authelia** — logo/favicon prontos em `authelia/assets/` (aplicar na VPS); CSS de cores é opcional.
+   - [ ] **Biblioteca `docs`** — deploy conforme `DEPLOY.md` §7.
 
 ### Visão
 7. [ ] **Multi-provedor com visão** — aproveitar modelos com visão (Claude/OpenAI/Gemini) na mesma sessão, via perfis pi-ai (sem depender de LiteLLM/OpenRouter).

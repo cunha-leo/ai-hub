@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpexFlow — modelo interativo do banco</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ec;color:#1a1a1a;font:18px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#1a1a1a;color:#fff;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;margin:0 12px 0 0;font-weight:600;color:#fff}
+.tab,.btn{font:600 17px system-ui;padding:8px 16px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+.tab.on{background:#fff;color:#1a1a1a}
+.btn{background:#fff;color:#1a1a1a;border-color:#fff}
+.sp{flex:1}
+main{padding:20px 24px 60px}
+section{display:none}section.on{display:block}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.bar label{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;background:#fff;border:2px solid #1a1a1a;border-radius:8px;padding:6px 14px}
+.bar input{width:20px;height:20px}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:16px}
+.leg i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:2px solid #1a1a1a}
+#info{background:#fff;border:2.5px solid #1a1a1a;border-radius:12px;padding:12px 18px;margin:0 0 14px;min-height:92px}
+#info b{font-size:20px}
+.idea{background:#fff8d6;border:2.5px solid #1a1a1a;border-radius:12px;padding:12px 18px;margin:16px 0 0}
+.idea b{font-size:19px}
+#wrap{overflow:auto;border:2px solid #1a1a1a;border-radius:12px;background:#fff}
+#stage{position:relative;width:1360px;height:820px}
+svg#lines{position:absolute;inset:0;pointer-events:none}
+.n{position:absolute;width:230px;border:2.5px solid #1a1a1a;border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;transition:opacity .15s,box-shadow .15s}
+.n h3{margin:0;padding:8px 12px;font-size:17px;color:#fff;line-height:1.25;overflow-wrap:anywhere}
+.n .role{padding:6px 12px;font-size:15px;color:#333}
+.n .at{display:none}
+.attrs .n .role{display:none}
+.attrs .n .at{display:block}
+.n .at div{padding:3px 12px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.n .at div:nth-child(even){background:#efeee8}
+.n .at small{color:#444;font-size:14px}
+.cat h3{background:#0F6E56}.hub h3{background:#534AB7}.br h3{background:#B45309}.fut h3{background:#555}
+.fut{border-style:dashed}
+.n.dim{opacity:.22}.n.sel{box-shadow:0 0 0 5px #F5B700}
+.n.rel{box-shadow:0 0 0 4px #C2410C}
+.lbl{font:700 16px system-ui;fill:#1a1a1a;paint-order:stroke;stroke:#fff;stroke-width:5px}
+.tree ul{list-style:none;margin:0;padding-left:26px;border-left:3px solid #999}
+.tree>ul{border:0;padding:0}
+.tree li{margin:5px 0}
+.tree .nd{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:2px solid #1a1a1a;border-radius:8px;background:#fff;font-weight:600;cursor:pointer}
+.tree .nd.sel{box-shadow:0 0 0 4px #F5B700}
+.tree .car{font-size:14px;width:14px}
+.l0{background:#E5E3DC!important}.l1{background:#CECBF6!important}.l2{background:#9FE1CB!important}.l3{background:#FAC775!important}.l4{background:#F5C4B3!important}
+.card{background:#fff;border:2.5px solid #1a1a1a;border-radius:12px;padding:16px 20px}
+code{background:#efeee8;border:1.5px solid #888;border-radius:6px;padding:1px 8px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.chip{border:2px solid #1a1a1a;border-radius:20px;padding:2px 12px;font-weight:600;font-size:16px;background:#fff;cursor:pointer}
+.chip.hub{background:#CECBF6}.chip.cat{background:#9FE1CB}.chip.br{background:#FAC775}.chip.out{background:#E5E3DC}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.st{flex:1;min-width:150px;border:2.5px solid #1a1a1a;border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;opacity:.5}
+.st b{display:block;font-size:17px}
+.st.on{opacity:1;background:#FAC775;box-shadow:0 0 0 4px #F5B700}
+.st.done{opacity:1;background:#9FE1CB}
+.ar{align-self:center;font-size:28px;font-weight:700}
+.tl{border-left:4px solid #1a1a1a;margin-left:12px;padding-left:22px}
+.ev{margin:0 0 14px;position:relative}
+.ev:before{content:"";position:absolute;left:-32px;top:8px;width:18px;height:18px;border-radius:50%;background:#534AB7;border:3px solid #1a1a1a}
+.ev .d{font-weight:700}
+</style></head><body>
+<header><h1>UpexFlow — modelo do banco</h1>
+<button class="tab on" data-t="map">1. Mapa</button><button class="tab" data-t="tree">2. Árvore de ofertas</button><button class="tab" data-t="flow">3. Caminho do lead</button><button class="tab" data-t="ex">4. Um exemplo real</button>
+<span class="sp"></span><button class="btn" onclick="zm(-.1)">Diminuir −</button><button class="btn" onclick="zm(.1)">Aumentar +</button><button class="btn" onclick="zm(0)">100%</button></header>
+<main id="m">
+
+<section id="map" class="on">
+<div class="bar"><label><input type="checkbox" id="tg"> Mostrar atributos (colunas)</label>
+<div class="leg"><span><i style="background:#534AB7"></i>hub: a pessoa e o caminho dela</span><span><i style="background:#0F6E56"></i>catalog: árvore e listas</span><span><i style="background:#B45309"></i>galhos: dados do serviço</span><span><i style="background:#555;border-style:dashed"></i>futuro</span></div></div>
+<div id="info"><b>Clique em uma caixa.</b><br>Ela fica destacada, as ligadas a ela ganham borda laranja e as demais ficam apagadas. Clique no fundo para limpar. Ative "Mostrar atributos" para ver as colunas.</div>
+<div id="wrap"><div id="stage"><svg id="lines" width="1360" height="820"></svg></div></div>
+<div class="idea"><b>Ideia desta parte:</b> a pessoa (<code>hub.contacts</code>) e a árvore de ofertas (<code>catalog.offerings</code>) são o centro. Tudo que acontece (entrada, oportunidade, resposta, evento, saída) aponta para a pessoa e para um ponto da árvore. Os galhos (amarelo) guardam só o que é específico de cada serviço e se ligam à oportunidade. Linhas: <b>1</b> = um, <b>N</b> = vários.</div>
+</section>
+
+<section id="tree">
+<div class="bar"><div class="leg"><span>Clique em um item para abrir/fechar e ver onde mora.</span></div></div>
+<div id="tinfo" class="card" style="margin-bottom:14px"><b>Selecione um item da árvore.</b></div>
+<div class="card tree" id="troot"></div>
+<div class="idea"><b>Ideia desta parte:</b> a árvore não tem limite de níveis. Cada item guarda o <code>path</code> (caminho completo), então "tudo abaixo deste galho" é uma consulta simples. Cada galho diz em qual schema ficam as tabelas específicas dele (<code>schema_name</code>), e os filhos herdam do pai mais próximo. Oferta nova é só uma linha nova.</div>
+</section>
+
+<section id="flow">
+<div class="bar"><button class="btn" style="border:2px solid #1a1a1a" onclick="fl(-1)">← Anterior</button><button class="btn" style="border:2px solid #1a1a1a" onclick="fl(1)">Próximo →</button><button class="btn" style="border:2px solid #1a1a1a" id="play">▶ Reproduzir</button></div>
+<div class="card"><div class="flow" id="fl"></div></div>
+<div class="card" id="fd" style="margin-top:14px;min-height:150px"></div>
+<div class="idea"><b>Ideia desta parte:</b> o lead não pode se perder em nenhum ponto. O site grava primeiro na própria caixa de saída e só depois reenvia. Cada passo vira um evento, então dá para refazer a história inteira. Provisório: planilha e e-mail. Depois: o Postgres do hub, trocando só o último passo.</div>
+</section>
+
+<section id="ex">
+<div class="card" style="margin-bottom:14px"><b>Ana</b> chega por canais diferentes e fecha dois serviços. Clique nos nomes de tabela para ver onde cada coisa mora no mapa.</div>
+<div class="tl" id="tl"></div>
+<div class="card"><b>O que o banco guarda no final</b><div id="sum"></div></div>
+<div class="idea"><b>Ideia desta parte:</b> uma pessoa só (<code>contacts</code>), várias identidades (e-mail e telefone são as principais, redes sociais são opcionais), várias entradas por canais diferentes, e uma oportunidade para cada serviço. Por isso "quantos serviços, em qual nível, vindo de qual canal" sai de uma consulta só.</div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let zoom=1;function zm(d){zoom=d===0?1:Math.max(.5,Math.min(2,zoom+d));$('#m').style.zoom=zoom;draw()}
+function tab(t){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));if(t==='map'){place();draw()}}
+$$('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* ---------- MAPA ---------- */
+const N=[
+['offerings','catalog.offerings','cat',60,330,'a árvore de ofertas','id · parent_id · path · name · schema_name · site','Tudo que a UpexFlow oferece, em árvore sem limite de níveis: hub, services, systems, nichos, automações. Cada item aponta para o pai.'],
+['questionnaires','catalog.questionnaires','cat',60,170,'os quizzes (com versão)','id · offering_id (opcional) · key+version · status','Cada quiz tem versão. Pode pertencer a uma oferta ou ser geral, como o da Main.'],
+['questions','catalog.questions','cat',320,170,'perguntas de cada quiz','id · questionnaire_id · key · position · type · label','As perguntas do quiz, na ordem. Textos nos três idiomas.'],
+['options','catalog.question_options','cat',320,40,'alternativas de cada pergunta','id · question_id · offering_id (recomenda) · key · label','As alternativas. Cada uma pode apontar para uma oferta: é assim que o quiz recomenda um serviço.'],
+['channels','catalog.channels','cat',60,520,'por onde alguém chega','id · key · name · type','Site, e-mail, WhatsApp, Instagram, Facebook, tráfego pago, Hotmart, LinkedIn. Canal novo é uma linha nova.'],
+['contacts','hub.contacts','hub',600,330,'a pessoa (uma só)','id · name · company · locale · deleted_at','A pessoa, uma única vez, não importa por quantos canais volte. Nada é apagado de verdade: deleted_at.'],
+['identities','hub.contact_identities','hub',600,170,'e-mail, telefone, Instagram...','id · contact_id · kind · value','As formas de reconhecer a mesma pessoa. É isso que junta quem volta por outro canal.'],
+['consents','hub.consents','hub',860,170,'consentimento (LGPD)','id · contact_id · entry_id · text_version · ip_hash','Qual texto a pessoa aceitou, em qual versão e quando.'],
+['extrefs','hub.external_refs','fut',1120,170,'id da pessoa em outros sistemas','id · contact_id · system · external_id','Futuro: "Ana é a conta 8841 no AtendeZap". Liga bancos diferentes sem juntar os dados.'],
+['entries','hub.entries','hub',600,520,'ENTRADA: cada chegada','id · contact_id · channel_id · offering_id · opportunity_id · questionnaire_id · origin_site · origin_form · utm · raw · received_at','Uma linha por chegada (formulário, quiz, mensagem). Guarda o canal, a origem, o interesse e o que chegou, sem alterar.'],
+['opps','hub.opportunities','hub',860,330,'pessoa × serviço','id · contact_id · offering_id · status · opened_at · closed_at','A ligação de vários para vários: a mesma pessoa pode ter vários serviços, cada um com seu status e suas datas.'],
+['answers','hub.answers','hub',320,520,'INFORMAÇÃO: respostas','id · entry_id · question_id · option_id · value','As respostas do formulário e do quiz, ligadas à entrada e à pergunta.'],
+['events','hub.events','hub',860,520,'PROCESSAMENTO: linha do tempo','id · entry_id · type · actor · at','Cada passo vira um evento: recebido, notificado, contatado, ganho. O status atual é o último evento.'],
+['deliveries','hub.deliveries','hub',1120,520,'SAÍDA: para onde foi','id · entry_id · destination_id · status · sent_at','Para onde cada coisa foi enviada, quem recebeu e se deu certo.'],
+['dest','catalog.destinations','cat',1120,700,'para onde pode ir','id · key · kind · recipient','Planilha, e-mail, WhatsApp, futuro CRM. E quem recebe.'],
+['sys','systems.clinicas_perfil','br',320,700,'dados só de clínicas','opportunity_id · profissionais · especialidades','Exemplo de galho: dados que só o sistema de clínicas tem. Fica no schema "systems".'],
+['aut','automations.follow_up_config','br',600,700,'config só do follow-up','opportunity_id · canais · regras','Exemplo de galho: configuração própria da automação de follow-up.'],
+['att','atendimento.*','fut',860,700,'conversas, responsável, kanban','conversations · assignments · stages','Futuro: atendimento, funil e agenda. Nascem como galho novo ligado ao hub.']
+];
+const E=[['offerings','questionnaires'],['questionnaires','questions'],['questions','options'],['offerings','options'],['offerings','entries'],['offerings','opps'],
+['contacts','identities'],['contacts','entries'],['contacts','opps'],['contacts','consents'],['contacts','extrefs'],['channels','entries'],['questionnaires','entries'],
+['opps','entries'],['entries','answers'],['questions','answers'],['options','answers'],['entries','events'],['entries','deliveries'],['dest','deliveries'],
+['opps','sys'],['opps','aut'],['opps','att']];
+const stage=$('#stage'),sv=$('#lines'),els={};
+N.forEach(n=>{const d=document.createElement('div');d.className='n '+n[2];d.id='n_'+n[0];
+ d.innerHTML=`<h3>${n[1]}</h3><div class="role">${n[5]}</div><div class="at">${n[6].split(' · ').map(a=>`<div><span>${a}</span></div>`).join('')}</div>`;
+ d.onclick=e=>{e.stopPropagation();sel(n[0])};stage.appendChild(d);els[n[0]]=d});
+stage.onclick=()=>sel(null);
+let cur=null;
+function place(){const attrs=$('#tg').checked;stage.classList.toggle('attrs',attrs);
+ N.forEach(n=>{els[n[0]].style.left=n[3]+'px';els[n[0]].style.top=n[4]+'px'});
+ if(attrs){const cols={};N.forEach(n=>{(cols[n[3]]=cols[n[3]]||[]).push(n)});let mx=0;
+  Object.values(cols).forEach(c=>{c.sort((a,b)=>a[4]-b[4]);let y=30;c.forEach(n=>{els[n[0]].style.top=y+'px';y+=els[n[0]].offsetHeight+55});mx=Math.max(mx,y)});
+  stage.style.height=mx+'px';sv.setAttribute('height',mx)}
+ else{stage.style.height='820px';sv.setAttribute('height',820)}}
+function R(id){const e=els[id];return{x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}}
+function draw(){sv.innerHTML='';
+ E.forEach(([a,b])=>{const A=R(a),B=R(b);let x1,y1,x2,y2,d;
+  const on=cur&&(a===cur||b===cur);const op=cur?(on?1:.08):.55;
+  if(A.x+A.w<B.x-5){x1=A.x+A.w;y1=A.y+A.h/2;x2=B.x;y2=B.y+B.h/2;const k=(x2-x1)/2;d=`M${x1} ${y1} C${x1+k} ${y1},${x2-k} ${y2},${x2} ${y2}`}
+  else if(B.x+B.w<A.x-5){x1=A.x;y1=A.y+A.h/2;x2=B.x+B.w;y2=B.y+B.h/2;const k=(x1-x2)/2;d=`M${x1} ${y1} C${x1-k} ${y1},${x2+k} ${y2},${x2} ${y2}`}
+  else{x1=A.x;y1=A.y+A.h/2;x2=B.x;y2=B.y+B.h/2;const k=70;d=`M${x1} ${y1} C${x1-k} ${y1},${x2-k} ${y2},${x2} ${y2}`}
+  sv.insertAdjacentHTML('beforeend',`<path d="${d}" fill="none" stroke="${on?'#C2410C':'#333'}" stroke-width="${on?4:2.5}" opacity="${op}"/>`);
+  if(op>.3){const s=(t,x,y)=>sv.insertAdjacentHTML('beforeend',`<text class="lbl" x="${x}" y="${y}" opacity="${op}">${t}</text>`);
+   const dir=x2>=x1?1:-1;s('1',x1+(x1===x2||A.x>B.x+B.w?0:dir*10)+(dir>0?4:-16),y1-8);s('N',x2+(dir>0?-18:6),y2-8)}});}
+function sel(id){cur=id;const rel=new Set();if(id)E.forEach(([a,b])=>{if(a===id)rel.add(b);if(b===id)rel.add(a)});
+ N.forEach(n=>{const e=els[n[0]];e.classList.toggle('sel',n[0]===id);e.classList.toggle('rel',rel.has(n[0]));e.classList.toggle('dim',!!id&&n[0]!==id&&!rel.has(n[0]))});
+ const n=N.find(x=>x[0]===id);
+ $('#info').innerHTML=n?`<b>${n[1]}</b> — ${n[5]}<br>${n[7]}<br><small>Colunas: ${n[6]}. Ligada a: ${[...rel].map(r=>N.find(x=>x[0]===r)[1]).join(', ')||'—'}</small>`:`<b>Clique em uma caixa.</b><br>Ela fica destacada, as ligadas a ela ganham borda laranja e as demais ficam apagadas. Clique no fundo para limpar.`;
+ draw()}
+$('#tg').onchange=()=>{place();draw()};
+
+/* ---------- ÁRVORE ---------- */
+const T=['hub','Hub (raiz)','hub',[
+ ['services','Services','services',[
+  ['systems','Systems','systems',[
+   ['gestao','Sistemas de gestão','',[...['Clínicas','Odontologia','Estética','Salão','Barbearia','Imobiliária','Oficina','Restaurantes','Pet','Pousadas e hotéis'].map(x=>[x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ e /g,'-').replace(/\s/g,'-'),x,'',[]])]],
+   ['atendimento-crm','Atendimento e CRM','',[['atendezap','AtendeZap','',[]]]]]],
+  ['automations','Automations','automations',['Recepção e direcionamento','Dúvidas frequentes','Agendamentos e lembretes','Qualificação de interessados','Follow-up e retomada','Atendimento automático com IA','Assistente de vendas','Recuperação de carrinho'].map(x=>[x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ e /g,'-').replace(/\s/g,'-'),x,'',[]])],
+  ['consultoria','Consultoria','consultoria',[]],
+  ['integracoes','Integrações','integracoes',[]]]],
+ ['upexnote','UpexNote','upexnote',[]]]];
+const troot=$('#troot'),open_=new Set(['hub','hub/services']);
+function build(node,path,sch,lvl){const [slug,name,own,kids]=node;const p=path?path+'/'+slug:slug;const s=own||sch;
+ const li=document.createElement('li');const nd=document.createElement('span');nd.className='nd l'+Math.min(lvl,4);
+ const isOpen=open_.has(p);nd.innerHTML=(kids.length?`<span class="car">${isOpen?'▼':'▶'}</span>`:'')+name;
+ nd.onclick=()=>{if(kids.length){open_.has(p)?open_.delete(p):open_.add(p)}tsel=p;tinfo(p,name,s,own,lvl,kids.length);rebuild()};
+ if(tsel===p)nd.classList.add('sel');li.appendChild(nd);
+ if(kids.length&&isOpen){const ul=document.createElement('ul');kids.forEach(k=>ul.appendChild(build(k,p,s,lvl+1)));li.appendChild(ul)}return li}
+let tsel=null;function rebuild(){troot.innerHTML='';const ul=document.createElement('ul');ul.appendChild(build(T,'','hub',0));troot.appendChild(ul)}
+function tinfo(p,name,s,own,lvl,nk){$('#tinfo').innerHTML=`<b>${name}</b> · nível ${lvl}<br>Caminho: <code>${p}</code><br>Onde moram os dados específicos: <code>schema ${s}</code>${own?' (próprio deste galho)':' (herdado do pai)'}<br>Tudo abaixo dele: <code>where path like '${p}/%'</code>${nk?` · ${nk} filho(s) diretos`:' · item final (sem filhos)'}`}
+rebuild();
+
+/* ---------- FLUXO ---------- */
+const F=[
+['Pessoa preenche','Formulário no site','Na Main, no Services ou na Automations a pessoa informa pelo menos nome, e-mail, telefone e a mensagem sobre o desafio (em alguns sites há mais campos). Aceita o consentimento. A captação já começa aqui.',['entries (nasce)','contacts (nasce)','identities: e-mail, telefone'],'O navegador gera um identificador único da entrada (para reenvio nunca duplicar). O texto original fica guardado intacto.'],
+['Servidor valida','Servidor do site','Confere o campo-armadilha (honeypot), o limite de envios por IP real, o formato dos dados e o consentimento. Nenhum segredo vai ao navegador.',['events: received'],'Rejeita robôs e dados inválidos antes de gravar.'],
+['Caixa de saída','SQLite do próprio site','Grava o lead no SQLite do site antes de qualquer envio, marcado como "pendente". Depois tenta enviar ao n8n. Tudo no ar: o n8n confirma e vira "enviado". n8n ou banco fora: continua "pendente" e a pessoa vê sucesso normalmente. n8n volta: o servidor do site reenvia os pendentes a cada poucos minutos, na ordem. Duas vezes ao dia, um fluxo do n8n confere se sobrou pendente antigo e te avisa.',['deliveries: pending','deliveries: sent (quando o n8n confirma)'],'Um caminho só, sem "se falhar faça outro". O identificador único da entrada evita duplicata ao reenviar, e o SQLite fica como cópia de segurança de todo lead.'],
+['Reencaminha','Webhook do n8n','O servidor envia o lead ao n8n com um segredo guardado só na VPS. O n8n confere o segredo e o identificador.',['events: validated'],'Reenvio com o mesmo identificador não cria duplicata.'],
+['Registra e avisa','n8n → planilha + e-mail','Provisório: grava uma linha na planilha e manda o aviso a você. Depois: grava no Postgres do hub, trocando só este passo.',['deliveries: sent','events: notified'],'Cada saída registra para onde foi e quem recebeu.'],
+['Quiz continua','Quiz com o identificador','O quiz abre com os dados do formulário já preenchidos como primeiro passo, e a pessoa pode corrigir o nome e o resto. No fim ela confirma e-mail e telefone e, se quiser, informa Instagram ou outra rede (opcional). Quem abandona continua como lead incompleto, e o quiz iniciado sem concluído marca a desistência.',['events: quiz_started','contacts (atualiza)','identities: rede social (opcional)'],'O código da entrada, aleatório e com validade, é quem segue o fluxo; não leva dados pessoais na URL. Quem é a pessoa se decide por e-mail e telefone (principais) e, se houver, pela rede social.'],
+['Respostas juntam','Mesma entrada','As respostas do quiz entram ligadas à mesma entrada e às perguntas do catálogo. A alternativa escolhida pode recomendar uma oferta.',['answers','events: quiz_completed','opportunities (abre)'],'A recomendação vira uma oportunidade pessoa × serviço.'],
+['Acompanhamento','Eventos e status','Contato, qualificação, ganho ou perda viram eventos. O status atual é sempre o último evento, e o histórico completo fica guardado.',['events: contacted / won / lost'],'Dá para responder quando, por onde, quem e o que mudou.']];
+let fi=0,tm=null;
+function fr(){$('#fl').innerHTML=F.map((s,i)=>`<div class="st ${i===fi?'on':i<fi?'done':''}" onclick="fi=${i};fr()"><b>${i+1}. ${s[0]}</b>${s[1]}</div>${i<F.length-1?'<div class="ar">→</div>':''}`).join('');
+ const s=F[fi];$('#fd').innerHTML=`<b style="font-size:21px">${fi+1}. ${s[0]} — ${s[1]}</b><p>${s[2]}</p><p><b>Registra em:</b></p><div class="chips">${s[3].map(t=>`<span class="chip hub">${t}</span>`).join('')}</div><p><b>Garantia:</b> ${s[4]}</p>`}
+function fl(d){fi=(fi+d+F.length)%F.length;fr()}
+$('#play').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('#play').textContent='▶ Reproduzir'}else{$('#play').textContent='⏸ Pausar';tm=setInterval(()=>fl(1),2200)}};
+fr();
+
+/* ---------- EXEMPLO ---------- */
+const X=[
+['12/11 · Instagram','Ana manda mensagem no Instagram perguntando de sistema para clínica. Só se sabe o @ dela.','Nasce a pessoa com uma única identidade: o Instagram. Primeira entrada, canal Instagram.',[['contacts','hub'],['identities','hub'],['entries','hub'],['channels','cat']]],
+['14/11 · Formulário do site','Ana preenche o formulário: nome, e-mail, telefone e a mensagem sobre o desafio dela. Aceita o consentimento.','Já aqui começa a captação: nasce uma nova entrada pelo canal Site com tudo que ela escreveu, guardado intacto. Contato e identidades (e-mail e telefone) são gravados. Neste ponto ela ainda é outra pessoa para o banco, porque nada liga o e-mail ao @ do Instagram.',[['entries','hub'],['contacts','hub'],['identities','hub'],['consents','hub']]],
+['14/11 · Quiz (mesma entrada)','O quiz abre com os dados do formulário já preenchidos como primeiro passo. Ana pode corrigir o nome e os demais dados. Responde as perguntas. No final confirma e-mail e telefone e, se quiser, informa o Instagram (opcional).','As respostas entram ligadas à mesma entrada, que é identificada pelo código que viaja com o quiz. Os dados corrigidos atualizam o contato, e o texto original do formulário continua guardado. Neste exemplo Ana informou o @, então o banco juntou a conversa do dia 12 com o formulário. Se ela não tivesse informado, as duas ficariam separadas até alguém ligar à mão.',[['answers','hub'],['options','cat'],['identities','hub'],['contacts','hub']]],
+['14/11 · Oportunidade 1','O quiz recomenda o sistema para Clínicas.','Abre a oportunidade Ana × Clínicas, com os dados específicos da clínica no galho do sistema.',[['opps','hub'],['offerings','cat'],['sys','br']]],
+['15/11 · Aviso e contato','Você recebe o aviso por e-mail e liga para Ana.','Saída registrada para a planilha e o e-mail. Evento de contato por "pessoa:leonardo".',[['deliveries','hub'],['events','hub'],['dest','cat']]],
+['20/11 · WhatsApp','Ana volta pelo WhatsApp e pede também o follow-up automático.','A mensagem chega com o telefone dela, que já existe no banco. Por isso a nova entrada se liga sozinha à mesma Ana, sem ela precisar informar nada. Terceira entrada, canal WhatsApp. Abre a oportunidade 2, Ana × Follow-up e retomada.',[['entries','hub'],['opps','hub'],['aut','br'],['channels','cat']]],
+['28/11 · Fechamento','Ana fecha os dois serviços.','Dois eventos "won", um por oportunidade. O histórico das três entradas continua intacto.',[['events','hub'],['opps','hub']]]];
+$('#tl').innerHTML=X.map(x=>`<div class="ev"><div class="d">${x[0]}</div><div>${x[1]}</div><div style="color:#333">${x[2]}</div><div class="chips">${x[3].map(c=>`<span class="chip ${c[1]}" onclick="tab('map');sel('${c[0]}');window.scrollTo(0,0)">${N.find(n=>n[0]===c[0])[1]}</span>`).join('')}</div></div>`).join('');
+$('#sum').innerHTML=`<table style="border-collapse:collapse;margin-top:8px;font-size:17px">${[['1 pessoa','hub.contacts'],['3 identidades','Instagram, e-mail, telefone'],['3 entradas','Instagram, Site, WhatsApp'],['2 oportunidades','Clínicas e Follow-up e retomada'],['respostas do quiz','ligadas à entrada do dia 14'],['saídas e eventos','quem avisou, quem contatou, quem fechou']].map(r=>`<tr><td style="border:2px solid #1a1a1a;padding:6px 14px;font-weight:700">${r[0]}</td><td style="border:2px solid #1a1a1a;padding:6px 14px">${r[1]}</td></tr>`).join('')}</table>`;
+
+place();draw();addEventListener('load',()=>{place();draw()});
+</script></body></html>

@@ -6,6 +6,7 @@ identity_validation:
     jwt_secret: JWT_SECRET_AQUI            # openssl rand -hex 32
 server:
   address: tcp://0.0.0.0:9091
+  asset_path: /config/assets                # logo.png e favicon.ico da UpexFlow (ver authelia/assets/)
 log:
   level: info
 totp:
@@ -24,6 +25,8 @@ access_control:
       policy: bypass
     - domain: deepseek.upexflow.com
       policy: two_factor
+    - domain: docs.upexflow.com
+      policy: two_factor
 session:
   secret: SESSION_SECRET_AQUI              # openssl rand -hex 32
   name: authelia_session
@@ -33,7 +36,7 @@ session:
   cookies:
     - domain: upexflow.com
       authelia_url: https://authai.upexflow.com
-      default_redirection_url: https://deepseek.upexflow.com
+      default_redirection_url: https://docs.upexflow.com   # após o login cai na biblioteca/menu de serviços
 storage:
   encryption_key: ENCRYPTION_KEY_AQUI      # openssl rand -hex 32
   local:

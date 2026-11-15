@@ -56,6 +56,12 @@
 
 ## 4. Registro de atualizações
 
+- **15/11/2026 — Biblioteca privada `docs` preparada (não implantada):**
+  - Novo `docs-site/`: site estático com cartões/prévia dos HTMLs visuais finais (CRM Agora/Futuro, Mapa vivo, Orquestração, Mapa do Hub, Modelo interativo) e páginas da documentação (briefing do CRM, escopo Agora×Futuro, revisão do banco v3→v4, schema v3 em SQL), na identidade visual do upexflow.com. Gerado por `docs-site/tools/build.py`.
+  - `traefik/dsh.yaml`: routers `docs` com `authelia-forward`; `authelia/configuration.example.yml`: regra `two_factor` para `docs.upexflow.com`, `server.asset_path` e redirecionamento pós-login para a biblioteca.
+  - `authelia/assets/`: logo e favicon UpexFlow para a tela de login.
+  - Não entram: handoffs, pastas Comercial/Construção. n8n, Evolution e EasyPanel seguem com login próprio (só aparecem como atalhos). Nada foi executado na VPS nem no DNS.
+
 - **17/08/2026 — Frentes de acesso × chaves de API (clarificação):**
   - `deepseek-agent` é uma **frente** (executor interativo no terminal via chat free oficial) **sem chave de API** — a revogação foi da chave, não da frente.
   - Mapeamento confirmado das chaves por canal: `deepseek-harness` → dsh (VPS); `copilot` → Deep Copilot; `vscode-extension` → chat do editor VS Code; `upexnote` → desktop local.
