@@ -44,7 +44,8 @@
 <p class="empty" id="empty">Nada encontrado para essa busca.</p></div></section>
 <script>(function(){var f="Todos",q=document.getElementById("q"),cards=[].slice.call(document.querySelectorAll(".card")),chips=[].slice.call(document.querySelectorAll(".chip"));
 function run(){var t=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(f==="Todos"||(" "+c.dataset.g+" ").indexOf(" "+f+" ")>-1)&&(!t||c.dataset.q.indexOf(t)>-1);c.style.display=ok?"":"none";if(ok)n++});document.getElementById("empty").style.display=n?"none":"block"}
-function setf(v){f=v;chips.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.f===v)});run()}
+function sync(){[].slice.call(document.querySelectorAll(".snav a.sl")).forEach(function(a){var h=a.getAttribute("href");if(h.indexOf("biblioteca.html")<0)return;var k=h.indexOf("#")>-1?decodeURIComponent(h.split("#")[1]):"";a.classList.toggle("on",k===(f==="Todos"?"":f))})}
+function setf(v){f=v;chips.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.f===v)});run();sync()}
 chips.forEach(function(b){b.onclick=function(){setf(b.dataset.f);history.replaceState(null,"",b.dataset.f==="Todos"?"biblioteca.html":"#"+b.dataset.f)}});
 q.oninput=run;document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}});
 function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(["Protótipos","Mapas","Banco","Documentos"].indexOf(h)>-1)setf(h)}
