@@ -60,7 +60,7 @@ http:
     authelia:
       loadBalancer:
         servers:
-          - url: http://ai-hub-authelia:9091
+          - url: http://ai-hub_authelia-skin:80
     dsh:
       loadBalancer:
         servers:
