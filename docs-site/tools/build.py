@@ -73,6 +73,45 @@ SITES = [
          desc="UpexFlow Automation: as automações, simples de propósito, para depois medir e precificar."),
 ]
 
+# Mapa da VPS: projetos do EasyPanel e o que cada serviço faz.
+VPS_PROJETOS = [
+    dict(nome="ai-hub", ico="key", resumo="A porta de entrada e o ambiente de trabalho com IA. É aqui que mora o login único e esta biblioteca.",
+         servicos=[
+             ("authelia", "App", "ligado", "O porteiro: login com senha e segundo fator (2FA) em authai.upexflow.com. Protege o Harness e esta biblioteca."),
+             ("authelia-skin", "App", "ligado", "A \"pele\" do login: um nginx na frente do Authelia que aplica o visual novo, a logo e o botão de tema. É por ele que authai passa em produção; authtst usa o mesmo serviço e fica como ambiente de teste. Não apagar."),
+             ("docs", "App", "ligado", "Esta biblioteca (docs.upexflow.com): site estático com protótipos, documentos e este mapa. Só abre depois do login único."),
+             ("dsh", "App", "ligado", "DeepSeek Harness: ambiente de trabalho com IA (deepseek.upexflow.com), também atrás do login único."),
+         ]),
+    dict(nome="upexflow", ico="globe", resumo="As ferramentas de automação e comunicação do ecossistema: n8n, WhatsApp (Evolution) e bancos de apoio.",
+         servicos=[
+             ("n8n", "App", "ligado", "Onde vivem as automações e os fluxos que ligam os sistemas (n8n.upexflow.com). Tem login próprio."),
+             ("evolution-api-v24", "App", "ligado", "Evolution API 2.4.0 (versão principal), a conexão com o WhatsApp. Responde em evolution.upexflow.com e é usada pelas automações."),
+             ("evolution-v24-db", "Postgres", "ligado", "Banco de dados da Evolution 2.4: guarda instâncias, contatos e mensagens."),
+             ("evolution-v24-redis", "Redis", "ligado", "Memória rápida (cache) da Evolution 2.4."),
+             ("evolution-api", "App", "desligado", "Evolution API 2.3.7, a versão anterior. Fica desligada como reserva, para religar se a 2.4 falhar (evolutiontst.upexflow.com)."),
+             ("evolution-api-db", "Postgres", "desligado", "Banco da Evolution 2.3.7. Desligado junto com a reserva."),
+             ("evolution-api-redis", "Redis", "desligado", "Cache da Evolution 2.3.7. Desligado junto com a reserva."),
+             ("lmsc-db", "Postgres", "ligado", "Banco Postgres sem documentação neste repositório. Finalidade a confirmar antes de qualquer mudança."),
+         ]),
+    dict(nome="upexnote", ico="doc", resumo="O UpexNote, aplicativo pessoal de produtividade (uma das camadas da UpexFlow).",
+         servicos=[
+             ("upexnote-api", "App", "ligado", "A API do UpexNote: a parte que o aplicativo consulta para ler e gravar os dados."),
+             ("upexnote-db", "Postgres", "ligado", "Banco de dados do UpexNote."),
+         ]),
+]
+VPS_PECAS = [
+    ("EasyPanel", "O painel (vps.upexflow.com) onde se criam serviços, domínios, deploys e logs. Organiza tudo em projetos."),
+    ("Docker Swarm", "O motor por baixo: cada serviço do EasyPanel roda como um contêiner Docker."),
+    ("Traefik", "O recepcionista de tráfego: recebe cada endereço (HTTPS) e manda para o serviço certo. É ele que pergunta ao Authelia se você já fez login."),
+    ("DNS (Hostinger)", "A agenda de endereços: cada subdomínio (docs, authai, evolution...) aponta para o IP da VPS (72.61.2.64)."),
+    ("GitHub (cunha-leo/ai-hub)", "Repositório privado com o código do Authelia, do skin, do Harness, do Traefik, desta biblioteca e dos scripts. O EasyPanel faz o deploy a partir dele."),
+]
+VPS_TIPOS = [
+    ("App", "Um programa próprio rodando em contêiner (n8n, Evolution, API...)."),
+    ("Postgres", "Banco de dados relacional: guarda os dados de forma permanente."),
+    ("Redis", "Memória rápida, usada como cache e filas. Pode ser reconstruída sem perda."),
+]
+
 ICONS = {
     "home": '<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
     "lib": '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="14" width="8" height="6" rx="1.5"/>',
@@ -174,6 +213,12 @@ section{padding:30px 0}section h2{font-size:25px;margin:0 0 4px}.sub{color:var(-
 .cact{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
 .svc{padding:18px;gap:10px}.svc .top{display:flex;align-items:center;gap:12px}.svc .ib{width:40px;height:40px;border-radius:12px;background:var(--tag-bg);color:var(--oxide2);display:grid;place-items:center}
 .badge{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted);margin-left:auto;white-space:nowrap}.badge.u{color:var(--oxide2);border-color:var(--oxide)}
+
+.pj{margin-bottom:34px}.pj h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:22px}.pj>p{margin:0 0 14px;color:var(--muted)}
+.vs .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.vs h3{font-size:17px;margin:0;font-family:var(--sans);font-weight:600}
+.vs .kind{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted)}
+.vs .st{margin-left:auto;font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted)}.vs .st:before{content:"";width:8px;height:8px;border-radius:50%;background:#3fb56b}
+.vs.off .st:before{background:#d1625a}.vs.off{opacity:.8}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .tip{border-left:3px solid var(--oxide);background:var(--panel2);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--muted);font-size:14.5px}.tip b{color:var(--text)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;align-items:center}
@@ -225,7 +270,8 @@ def sidebar(active, rel):
     lib = [("Protótipos", "proto"), ("Mapas", "map"), ("Banco", "db"), ("Documentos", "doc")]
     parts = [f'<div class="sgroup">Começar</div>',
              link(f"{rel}index.html", "home", "Início", "home"),
-             link(f"{rel}biblioteca.html", "lib", "Biblioteca", "lib")]
+             link(f"{rel}biblioteca.html", "lib", "Biblioteca", "lib"),
+             link(f"{rel}vps.html", "server", "VPS", "vps")]
     parts += [link(f"{rel}biblioteca.html#{n}", i, n) for n, i in lib]
     parts.append('<div class="sgroup">Ferramentas</div>')
     for f in FERRAMENTAS:
@@ -349,6 +395,30 @@ def build():
 <div class="tip"><b>Busca na biblioteca.</b> Tecle <b>/</b> na biblioteca para buscar por nome, tema ou etiqueta.</div>
 <div class="tip"><b>Tema.</b> Troque entre claro e escuro no pé do menu; a escolha fica salva.</div></div></div></section>"""
     (OUT / "index.html").write_text(shell("Início", "home", home), encoding="utf-8")
+
+
+    # ---- VPS
+    def vcard(n, k, st, d):
+        on = st == "ligado"
+        return (f'<article class="card vs{"" if on else " off"}"><div class="cbody"><div class="top"><h3>{html.escape(n)}</h3>'
+                f'<span class="kind">{k}</span><span class="st">{"Ligado" if on else "Desligado"}</span></div><p>{html.escape(d)}</p></div></article>')
+    pj = "".join(
+        f'<div class="pj"><h3>{ico(p["ico"], 22)}{html.escape(p["nome"])}</h3><p>{html.escape(p["resumo"])}</p>'
+        f'<div class="grid">{"".join(vcard(*sv) for sv in p["servicos"])}</div></div>' for p in VPS_PROJETOS)
+    pecas = "".join(f'<div class="step"><b>{html.escape(n)}</b><p>{html.escape(d)}</p></div>' for n, d in VPS_PECAS)
+    tipos = "".join(f'<div class="tip"><b>{n}.</b> {html.escape(d)}</div>' for n, d in VPS_TIPOS)
+    total = sum(len(p["servicos"]) for p in VPS_PROJETOS)
+    vps = f"""<div class="frame"><div class="hero"><div class="eyebrow">Servidor</div><h1>A VPS por dentro</h1>
+<p>Tudo o que roda no servidor da UpexFlow, organizado como no EasyPanel: {len(VPS_PROJETOS)} projetos (as pastas) e {total} serviços. Cada projeto reúne serviços de um mesmo assunto.</p></div></div>
+<section><div class="frame"><h2>Projetos e serviços</h2><p class="sub">O ponto verde indica serviço ligado; o vermelho, desligado de propósito.</p>{pj}</div></section>
+<section><div class="frame"><h2>Tipos de serviço</h2><div class="tips">{tipos}</div></div></section>
+<section><div class="frame"><h2>As peças por baixo</h2><p class="sub">O que sustenta tudo, mas não aparece como serviço dentro dos projetos.</p><div class="flow" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">{pecas}</div></div></section>
+<section><div class="frame"><h2>Regras de ouro</h2><div class="tips">
+<div class="tip"><b>Não apague o authelia-skin.</b> O login de produção passa por ele.</div>
+<div class="tip"><b>Domínio direto no EasyPanel pula o login.</b> Serviços protegidos só entram pelo Traefik.</div>
+<div class="tip"><b>Bancos guardam dados de verdade.</b> Antes de mexer em um Postgres, faça backup.</div>
+<div class="tip"><b>Uma versão do Evolution por vez.</b> A reserva fica desligada para poupar memória.</div></div></div></section>"""
+    (OUT / "vps.html").write_text(shell("VPS", "vps", vps), encoding="utf-8")
 
     # ---- Biblioteca
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false" data-f="{g}">{g}</button>'

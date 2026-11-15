@@ -71,6 +71,12 @@ section{padding:30px 0}section h2{font-size:25px;margin:0 0 4px}.sub{color:var(-
 .cact{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
 .svc{padding:18px;gap:10px}.svc .top{display:flex;align-items:center;gap:12px}.svc .ib{width:40px;height:40px;border-radius:12px;background:var(--tag-bg);color:var(--oxide2);display:grid;place-items:center}
 .badge{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted);margin-left:auto;white-space:nowrap}.badge.u{color:var(--oxide2);border-color:var(--oxide)}
+
+.pj{margin-bottom:34px}.pj h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:22px}.pj>p{margin:0 0 14px;color:var(--muted)}
+.vs .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.vs h3{font-size:17px;margin:0;font-family:var(--sans);font-weight:600}
+.vs .kind{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted)}
+.vs .st{margin-left:auto;font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted)}.vs .st:before{content:"";width:8px;height:8px;border-radius:50%;background:#3fb56b}
+.vs.off .st:before{background:#d1625a}.vs.off{opacity:.8}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .tip{border-left:3px solid var(--oxide);background:var(--panel2);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--muted);font-size:14.5px}.tip b{color:var(--text)}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;align-items:center}
