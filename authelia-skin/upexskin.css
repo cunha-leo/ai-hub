@@ -1,5 +1,5 @@
 /* UpexFlow skin para o Authelia (login + 2FA). So CSS: se este arquivo falhar, o Authelia segue funcionando com o visual padrao. */
-html:root,html[data-theme=dark],html[data-theme=grey],html[data-theme=oled]{
+:root,[data-theme]{
   --background:#0d100e!important;--foreground:#e7dfd7!important;
   --card:#171a16!important;--card-foreground:#e7dfd7!important;
   --popover:#171a16!important;--popover-foreground:#e7dfd7!important;
@@ -10,7 +10,7 @@ html:root,html[data-theme=dark],html[data-theme=grey],html[data-theme=oled]{
   --border:rgba(225,213,201,.16)!important;--input:rgba(225,213,201,.16)!important;
   --ring:#c67a53!important;--radius:.9rem!important;
 }
-html:root[data-theme=light]{
+:root[data-theme=light],[data-theme=light]{
   --background:#f5f0e9!important;--foreground:#1c1a17!important;
   --card:#fffaf3!important;--card-foreground:#1c1a17!important;
   --popover:#fffaf3!important;--popover-foreground:#1c1a17!important;
