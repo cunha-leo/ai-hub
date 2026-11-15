@@ -4,7 +4,7 @@
 
 O LMSC foi o primeiro app web do Leonardo para **registrar, organizar e estudar vocabulário em inglês**: palavras, expressões e frases guardadas junto com o contexto em que apareceram. Esta página guarda a ideia e o que foi aprendido, porque o app antigo foi encerrado e a ideia vai renascer como um novo app, com outras tecnologias.
 
-O código da versão antiga continua no repositório privado `cunha-leo/lmsc-app` (versão 1.0.3, última atualização em 30/07/2026). Nunca foi publicado na VPS: rodava só na máquina dele, com o banco na VPS acessado por túnel SSH.
+O código da versão antiga continua no repositório privado `cunha-leo/lmsc-app` (versão 1.0.3, última atualização em 30/07/2026). Nunca foi publicado na VPS: rodava só na máquina dele, com o banco na VPS acessado por túnel SSH. O serviço do banco (`lmsc-db`) foi apagado da VPS em 15/11/2026, sem backup, a pedido do Leonardo.
 
 ## A ideia em uma frase
 

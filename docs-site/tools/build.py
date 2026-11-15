@@ -85,7 +85,7 @@ VPS_PROJETOS = [
              ("docs", "App", "ligado", "Esta biblioteca (docs.upexflow.com): site estático com protótipos, documentos e este mapa. Só abre depois do login único."),
              ("dsh", "App", "ligado", "DeepSeek Harness: ambiente de trabalho com IA (deepseek.upexflow.com), também atrás do login único."),
          ]),
-    dict(nome="upexflow", ico="globe", resumo="As ferramentas de automação e comunicação do ecossistema: n8n, WhatsApp (Evolution) e bancos de apoio.",
+    dict(nome="upexflow", ico="globe", resumo="As ferramentas de automação e comunicação do ecossistema: n8n, WhatsApp (Evolution) e seus bancos.",
          servicos=[
              ("n8n", "App", "ligado", "Onde vivem as automações e os fluxos que ligam os sistemas (n8n.upexflow.com). Tem login próprio."),
              ("evolution-api-v24", "App", "ligado", "Evolution API 2.4.0 (versão principal), a conexão com o WhatsApp. Responde em evolution.upexflow.com e é usada pelas automações."),
@@ -94,7 +94,6 @@ VPS_PROJETOS = [
              ("evolution-api", "App", "desligado", "Evolution API 2.3.7, a versão anterior. Fica desligada como reserva, para religar se a 2.4 falhar (evolutiontst.upexflow.com)."),
              ("evolution-api-db", "Postgres", "desligado", "Banco da Evolution 2.3.7. Desligado junto com a reserva."),
              ("evolution-api-redis", "Redis", "desligado", "Cache da Evolution 2.3.7. Desligado junto com a reserva."),
-             ("lmsc-db", "Postgres", "ligado", "Banco Postgres do LMSC (Lexicon Memory Studio Cunha), seu app web para organizar vocabulário em inglês. O código do app está no repositório cunha-leo/lmsc-app (API com Prisma); na VPS roda só o banco."),
          ]),
     dict(nome="upexnote", ico="doc", resumo="O UpexNote, aplicativo pessoal de produtividade (uma das camadas da UpexFlow).",
          servicos=[
