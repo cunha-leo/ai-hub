@@ -38,3 +38,13 @@ Este arquivo é a porta de entrada operacional para qualquer IA, agente ou sess�
   - DeepSeek Platform (usage/telemetria): `https://platform.deepseek.com/usage`
 - "Harness" / "dsh" = o DeepSeek Harness rodando na VPS (`https://deepseek.upexflow.com`).
 - "authai" = a tela de login única (`https://authai.upexflow.com`).
+
+## Documentação viva: docs.upexflow.com (regra permanente)
+
+Toda documentação gerada ou alterada em qualquer frente (comercial, construção do site, projetos como CRM, UpexNote, VPS) deve **também atualizar o `docs.upexflow.com`**. Autorizado por Leonardo em 15/11/2026.
+
+- Fonte: `docs-site/src/` (Markdown) + `docs-site/tools/build.py` (listas `DOCS`, `UPEXNOTE`, `VPS_*`). Gerar: `python3 docs-site/tools/build.py` (nunca `--no-thumbs`). O resultado vai para `docs-site/public/`.
+- Publicar: commit + push em `cunha-leo/ai-hub` (privado) e **Deploy** do serviço `docs` no EasyPanel (projeto `ai-hub`, https://vps.upexflow.com/projects/ai-hub/app/docs). Push/deploy seguem exigindo autorização, salvo pedido explícito.
+- Menu: grupos "Começar", "UpexNote", "Ferramentas", "Sites". UpexNote é independente de Systems. Nunca colocar segredos, valores reais de infraestrutura nem material editorial/privado.
+- Endereços: docs https://docs.upexflow.com · login https://authai.upexflow.com · teste de login https://authtst.upexflow.com · EasyPanel https://vps.upexflow.com
+- Drive (raiz Hub-UpexFlow): `01-Comercial` decide, `02-Construcao-do-Site` executa, `03-Projetos` por projeto. O Drive guarda o handoff; o docs mostra o resultado já organizado. Se divergirem, o repositório e o estado real da VPS vencem.
