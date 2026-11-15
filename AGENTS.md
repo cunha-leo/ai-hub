@@ -12,6 +12,7 @@ Este arquivo é a porta de entrada operacional para qualquer IA, agente ou sess�
 ## Regras não negociáveis
 
 - **Nunca expor ou registrar segredos** (tokens, senhas, chaves, OAuth) em docs, Git ou chat.
+- **Este repositório é PRIVADO e deve ficar sempre privado** (guarda a biblioteca `docs-site/` com material do negócio). Antes de qualquer push: `gh api repos/cunha-leo/ai-hub --jq .private` deve retornar `true`; se não, parar e avisar Leonardo.
 - **Código** no disco local + GitHub (privado); **documentação** no Google Drive (pasta `DeepSeekHarness`).
 - **VPS = execução/casa** (agentes, serviços); **material bruto de mídia** fica na máquina local (upexnote).
 - **Chaves de API por canal** (telemetria) — nunca reutilizar a mesma chave para fins diferentes.
