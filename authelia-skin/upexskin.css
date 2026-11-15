@@ -75,12 +75,23 @@ svg[viewBox="0 0 26 26"] circle:nth-child(3){stroke:var(--primary)!important}
   background:var(--card)!important;
 }
 [data-theme=light] img.w-16{filter:brightness(.72) saturate(1.15)}
-/* botao de tema (sol/lua) */
-#upex-theme-toggle{
-  position:fixed;z-index:60;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
-  border-radius:50%!important;border:1px solid var(--border);background:transparent;color:var(--primary);
-  cursor:pointer;padding:0;transition:background .15s,border-color .15s,transform .12s;
-}
-#upex-theme-toggle:hover{background:rgba(198,122,83,.14);border-color:var(--primary)}
-#upex-theme-toggle:active{transform:scale(.94)}
+/* botao de tema: mesmo interruptor (lua/sol + bolinha) do site oficial, tamanho compacto */
+#upex-theme-toggle{position:fixed;z-index:60;width:46px;height:26px;padding:0;display:block;border-radius:13px!important;
+  border:1px solid rgba(198,122,83,.6);background:rgba(198,122,83,.08);color:var(--primary);cursor:pointer;
+  transition:background .2s ease,border-color .2s ease}
+#upex-theme-toggle:hover{background:rgba(198,122,83,.16);border-color:var(--primary)}
 #upex-theme-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#upex-theme-toggle .utt-ic{position:absolute;top:0;bottom:0;width:22px;display:grid;place-items:center;opacity:.75}
+#upex-theme-toggle .utt-moon{left:1px}#upex-theme-toggle .utt-sun{right:1px}
+#upex-theme-toggle .utt-knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(145deg,#d9946a,#b96c46);color:#1d130c;display:grid;place-items:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .28s cubic-bezier(.3,.7,.3,1)}
+#upex-theme-toggle .utt-knob span{grid-area:1/1;display:grid;place-items:center;transition:opacity .2s ease}
+#upex-theme-toggle .utt-ks{opacity:0}
+#upex-theme-toggle[aria-pressed="true"] .utt-knob{transform:translateX(20px)}
+#upex-theme-toggle[aria-pressed="true"] .utt-km{opacity:0}
+#upex-theme-toggle[aria-pressed="true"] .utt-ks{opacity:1}
+#upex-theme-toggle[aria-pressed="true"] .utt-sun{opacity:0}
+#upex-theme-toggle:not([aria-pressed="true"]) .utt-moon{opacity:0}
+#upex-theme-toggle svg{display:block}
+@media (prefers-reduced-motion:reduce){#upex-theme-toggle,#upex-theme-toggle .utt-knob,#upex-theme-toggle .utt-knob span{transition:none}}
