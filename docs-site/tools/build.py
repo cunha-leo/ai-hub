@@ -97,8 +97,8 @@ VPS_PROJETOS = [
          ]),
     dict(nome="upexnote", ico="doc", resumo="O UpexNote, aplicativo pessoal de produtividade (uma das camadas da UpexFlow).",
          servicos=[
-             ("upexnote-api", "App", "ligado", "A API do UpexNote: a parte que o aplicativo consulta para ler e gravar os dados."),
-             ("upexnote-db", "Postgres", "ligado", "Banco de dados do UpexNote."),
+             ("upexnote-api", "App", "ligado", "A API central do UpexNote (FastAPI, em api.upexflow.com): identidade, recuperação de senha, MFA, telemetria consentida e suporte. Veja o grupo UpexNote no menu."),
+             ("upexnote-db", "Postgres", "ligado", "Banco Postgres central do UpexNote: dados de transcrição e identidade, mais os schemas de suporte e do Data Studio."),
          ]),
 ]
 VPS_PECAS = [
@@ -112,6 +112,21 @@ VPS_TIPOS = [
     ("App", "Um programa próprio rodando em contêiner (n8n, Evolution, API...)."),
     ("Postgres", "Banco de dados relacional: guarda os dados de forma permanente."),
     ("Redis", "Memória rápida, usada como cache e filas. Pode ser reconstruída sem perda."),
+]
+
+# Grupo UpexNote: páginas de documentação do produto (fonte em src/upexnote/*.md).
+UPEXNOTE = [
+    dict(slug="visao-geral", titulo="Visão geral", ico="doc", desc="O que é o UpexNote, por que existe e o que já faz."),
+    dict(slug="produto", titulo="Produto e princípios", ico="layers", desc="Para quem é, o que está entregue e as regras que não mudam."),
+    dict(slug="arquitetura", titulo="Arquitetura", ico="zap", desc="Aplicativo, worker local, API central e as prateleiras do produto."),
+    dict(slug="transcricao", titulo="Transcrição e motores", ico="bot", desc="Raw e clean, os motores testados e o papel de cada um."),
+    dict(slug="caderno", titulo="Caderno", ico="lib", desc="A camada de edição e estudo: notas, anotações, glossário e exportação."),
+    dict(slug="administracao", titulo="Administração e Data Studio", ico="db", desc="Usuários, auditoria, telemetria, suporte e a ferramenta de consulta ao banco."),
+    dict(slug="dados", titulo="Dados e privacidade", ico="key", desc="Onde cada dado fica, quem vê o quê e as regras de segurança."),
+    dict(slug="vps", titulo="Na VPS e operação", ico="server", desc="O que roda no servidor, backups e firewall."),
+    dict(slug="roadmap", titulo="Roadmap", ico="map", desc="Entregue, backlog, fila posterior e ideias."),
+    dict(slug="linha-do-tempo", titulo="Linha do tempo", ico="proto", desc="A evolução por versões, de julho a outubro de 2026."),
+    dict(slug="continuidade", titulo="Documentos e continuidade", ico="doc", desc="Como retomar o trabalho: fontes de verdade, mapa de documentos e regras."),
 ]
 
 ICONS = {
@@ -275,6 +290,9 @@ def sidebar(active, rel):
              link(f"{rel}biblioteca.html", "lib", "Biblioteca", "lib"),
              link(f"{rel}vps.html", "server", "VPS", "vps")]
     parts += [link(f"{rel}biblioteca.html#{n}", i, n) for n, i in lib]
+    parts.append('<div class="sgroup">UpexNote</div>')
+    for u in UPEXNOTE:
+        parts.append(link(f"{rel}upexnote/{u['slug']}.html", u["ico"], u["titulo"], "un-" + u["slug"]))
     parts.append('<div class="sgroup">Ferramentas</div>')
     for f in FERRAMENTAS:
         dot = f'<span class="dot{"" if f["unico"] else " own"}" title="{"Login único" if f["unico"] else "Login próprio"}"></span>'
@@ -385,6 +403,8 @@ def build():
     home = f"""<div class="frame"><div class="hero"><div class="eyebrow">Seu ambiente</div><h1>Tudo da UpexFlow, num só lugar</h1>
 <p>Este é o ponto de partida do ecossistema. Daqui você abre cada ferramenta, volta aos sites da marca e consulta a biblioteca de protótipos e documentação. O menu à esquerda acompanha você em todas as páginas e pode ser recolhido.</p></div></div>
 <section><div class="frame"><h2>Como tudo se conecta</h2><p class="sub">Quatro peças, da vitrine ao arquivo. Cada uma tem seu cartão logo abaixo.</p><div class="flow">{steps}</div></div></section>
+<section><div class="frame"><h2>UpexNote</h2><p class="sub">A documentação do aplicativo de transcrição e estudo, em páginas curtas.</p>
+<div class="grid">{''.join(f'<article class="card svc"><div class="top"><div class="ib">{ico(x["ico"], 22)}</div><h3>{html.escape(x["titulo"])}</h3></div><p>{html.escape(x["desc"])}</p><div class="cact"><a class="btn primary" href="upexnote/{x["slug"]}.html">Abrir</a></div></article>' for x in UPEXNOTE)}</div></div></section>
 <section><div class="frame"><h2>Ferramentas</h2><p class="sub">O ponto laranja no menu indica as que usam o login único; as cinzas têm login próprio.</p>
 <div class="grid">{''.join(card_svc(f, f['unico']) for f in FERRAMENTAS)}</div></div></section>
 <section><div class="frame"><h2>Sites UpexFlow</h2><p class="sub">A face pública do ecossistema.</p>
@@ -398,6 +418,24 @@ def build():
 <div class="tip"><b>Tema.</b> Troque entre claro e escuro no pé do menu; a escolha fica salva.</div></div></div></section>"""
     (OUT / "index.html").write_text(shell("Início", "home", home), encoding="utf-8")
 
+
+    # ---- UpexNote (grupo de páginas)
+    (OUT / "upexnote").mkdir(exist_ok=True)
+    for u in UPEXNOTE:
+        raw = (SRC / "upexnote" / f"{u['slug']}.md").read_text(encoding="utf-8")
+        md = markdown.Markdown(extensions=["toc", "tables", "fenced_code", "sane_lists"],
+                               extension_configs={"toc": {"toc_depth": "2-3", "permalink": False}})
+        art, toc = md.convert(raw), md.toc
+        i = UPEXNOTE.index(u)
+        nav = '<div class="cact" style="margin-top:36px">'
+        if i > 0:
+            nav += f'<a class="btn" href="{UPEXNOTE[i-1]["slug"]}.html">← {html.escape(UPEXNOTE[i-1]["titulo"])}</a>'
+        if i < len(UPEXNOTE) - 1:
+            nav += f'<a class="btn primary" href="{UPEXNOTE[i+1]["slug"]}.html">{html.escape(UPEXNOTE[i+1]["titulo"])} →</a>'
+        nav += '</div>'
+        content = (f'<div class="frame"><div class="docwrap"><nav class="toc" aria-label="Nesta página">{toc}</nav>'
+                   f'<article>{art}{nav}</article></div></div>')
+        (OUT / "upexnote" / f"{u['slug']}.html").write_text(shell(u["titulo"] + " · UpexNote", "un-" + u["slug"], content, rel="../"), encoding="utf-8")
 
     # ---- VPS
     def vcard(n, k, st, d):
