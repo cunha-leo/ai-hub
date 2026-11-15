@@ -291,7 +291,8 @@ def sidebar(active, rel):
     parts = [f'<div class="sgroup">Começar</div>',
              link(f"{rel}index.html", "home", "Início", "home"),
              link(f"{rel}biblioteca.html", "lib", "Biblioteca", "lib"),
-             link(f"{rel}vps.html", "server", "VPS", "vps")]
+             link(f"{rel}vps.html", "server", "VPS", "vps"),
+             link(f"{rel}relatorios.html", "doc", "Relatórios", "rep")]
     parts += [link(f"{rel}biblioteca.html#{n}", i, n) for n, i in lib]
     parts.append('<div class="sgroup">UpexNote</div>')
     for u in UPEXNOTE:
@@ -439,6 +440,50 @@ def build():
         content = (f'<div class="frame"><div class="docwrap"><nav class="toc" aria-label="Nesta página">{toc}</nav>'
                    f'<article>{art}{nav}</article></div></div>')
         (OUT / "upexnote" / f"{u['slug']}.html").write_text(shell(u["titulo"] + " · UpexNote", "un-" + u["slug"], content, rel="../"), encoding="utf-8")
+
+
+    # ---- Relatórios (arquivo datado de resumos)
+    (OUT / "relatorios").mkdir(exist_ok=True)
+    reps = []
+    for f in sorted((SRC / "relatorios").glob("*.md")):
+        txt = f.read_text(encoding="utf-8")
+        meta, body = {}, txt
+        if txt.startswith("---"):
+            _, fm, body = txt.split("---", 2)
+            for ln in fm.strip().splitlines():
+                k, _, v = ln.partition(":")
+                meta[k.strip()] = v.strip()
+        meta["slug"] = f.stem
+        meta["body"] = body.strip()
+        meta["tags"] = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+        reps.append(meta)
+    reps.sort(key=lambda r: r["data"], reverse=True)
+
+    def br(d):
+        a, m, dd = d.split("-")
+        return f"{dd}/{m}/{a}"
+    cards = ""
+    for r in reps:
+        shutil.copy(SRC / "relatorios" / (r["slug"] + ".md"), OUT / "relatorios" / (r["slug"] + ".md"))
+        md = markdown.Markdown(extensions=["toc", "tables", "fenced_code", "sane_lists"],
+                               extension_configs={"toc": {"toc_depth": "2-3", "permalink": False}})
+        art, toc = md.convert(r["body"]), md.toc
+        top = (f'<div class="cact" style="margin-bottom:18px"><a class="btn" href="../relatorios.html">← Relatórios</a>'
+               f'<a class="btn" href="{r["slug"]}.md" download>Baixar .md</a></div>'
+               f'<p class="sub">Relatório de {br(r["data"])}</p>')
+        content = (f'<div class="frame"><div class="docwrap"><nav class="toc" aria-label="Nesta página">{toc}</nav>'
+                   f'<article>{top}{art}</article></div></div>')
+        (OUT / "relatorios" / f"{r['slug']}.html").write_text(shell(r["titulo"], "rep", content, rel="../"), encoding="utf-8")
+        tg = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in [br(r["data"])] + r["tags"])
+        cards += (f'<article class="card"><a class="thumb doc" href="relatorios/{r["slug"]}.html" aria-hidden="true" tabindex="-1">{br(r["data"])[:5]}</a>'
+                  f'<div class="cbody"><div class="tags">{tg}</div><h3>{html.escape(r["titulo"])}</h3><p>{html.escape(r.get("resumo", ""))}</p>'
+                  f'<div class="cact"><a class="btn primary" href="relatorios/{r["slug"]}.html">Ler</a>'
+                  f'<a class="btn" href="relatorios/{r["slug"]}.md" download>Baixar .md</a></div></div></article>')
+    rel_page = f"""<div class="frame"><div class="hero"><div class="eyebrow">Arquivo datado</div><h1>Relatórios</h1>
+<p class="lead">Resumos detalhados guardados com data, para não perder o que foi decidido e feito. Não é um por dia: só entram os que importam. Quando precisar, peça a uma IA para ler o relatório do assunto e se atualizar.</p></div></div>
+<section><div class="frame"><h2>{len(reps)} relatório(s)</h2><p class="sub">Mais recente primeiro. Cada um pode ser lido aqui ou baixado em .md para anexar a uma IA.</p>
+<div class="grid">{cards}</div></div></section>"""
+    (OUT / "relatorios.html").write_text(shell("Relatórios", "rep", rel_page), encoding="utf-8")
 
     # ---- VPS
     def vcard(n, k, st, d):
