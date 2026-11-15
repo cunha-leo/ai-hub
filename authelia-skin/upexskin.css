@@ -75,3 +75,12 @@ svg[viewBox="0 0 26 26"] circle:nth-child(3){stroke:var(--primary)!important}
   background:var(--card)!important;
 }
 [data-theme=light] img.w-16{filter:brightness(.72) saturate(1.15)}
+/* botao de tema (sol/lua) */
+#upex-theme-toggle{
+  position:fixed;z-index:60;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%!important;border:1px solid var(--border);background:transparent;color:var(--primary);
+  cursor:pointer;padding:0;transition:background .15s,border-color .15s,transform .12s;
+}
+#upex-theme-toggle:hover{background:rgba(198,122,83,.14);border-color:var(--primary)}
+#upex-theme-toggle:active{transform:scale(.94)}
+#upex-theme-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
