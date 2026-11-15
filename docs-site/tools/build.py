@@ -59,6 +59,7 @@ FERRAMENTAS = [
     dict(nome="n8n", url="https://n8n.upexflow.com", ico="flow", unico=False,
          desc="Onde vivem as automações e os fluxos que ligam os sistemas entre si."),
     dict(nome="Evolution", url="https://evolution.upexflow.com", ico="chat", unico=False,
+         subs=[("Manager (painel com usuário e chave)", "https://evolution.upexflow.com/manager"), ("API (endereço das automações)", "https://evolution.upexflow.com")],
          desc="Conexão com o WhatsApp (Evolution API), usada pelas automações."),
     dict(nome="EasyPanel", url="https://vps.upexflow.com", ico="server", unico=False,
          desc="Painel da VPS: serviços, domínios, deploys e logs de tudo o que roda no servidor."),
@@ -122,6 +123,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
 .sl{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--text);white-space:nowrap;position:relative}
 .sl:hover{background:var(--panel);text-decoration:none}.sl.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--oxide)}
 .sl .i{color:var(--muted)}.sl.on .i,.sl:hover .i{color:var(--oxide2)}
+.sd summary{list-style:none;cursor:pointer}.sd summary::-webkit-details-marker{display:none}.sd .chev{margin-left:6px;color:var(--muted);font-size:11px;transition:transform .15s}.sd[open] .chev{transform:rotate(180deg)}.sd{display:block}.sl.sub{padding:6px 10px 6px 44px;font-size:14px;line-height:1.3;height:auto;min-height:0;color:var(--muted)}.sl.sub:hover{color:var(--text)}html.collapsed .sl.sub{display:none}
 .sl .ext{margin-left:auto;color:var(--muted);font-size:12px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--oxide2);margin-left:auto}.dot.own{background:var(--muted)}
 .sfoot{border-top:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:2px}
@@ -228,6 +230,10 @@ def sidebar(active, rel):
     parts.append('<div class="sgroup">Ferramentas</div>')
     for f in FERRAMENTAS:
         dot = f'<span class="dot{"" if f["unico"] else " own"}" title="{"Login único" if f["unico"] else "Login próprio"}"></span>'
+        if f.get("subs"):
+            subl = "".join(f'<a class="sl sub" href="{u}" target="_blank" rel="noopener" title="{html.escape(n)}"><span>{html.escape(n.split(" (")[0])}</span><span class="ext">↗</span></a>' for n, u in f["subs"])
+            parts.append(f'<details class="sd"><summary class="sl" title="{html.escape(f["nome"])}">{ico(f["ico"])}<span>{html.escape(f["nome"])}</span>{dot}<span class="chev">▾</span></summary>{subl}</details>')
+            continue
         parts.append(link(f["url"], f["ico"], f["nome"], ext=True, extra=dot))
     parts.append('<div class="sgroup">Sites UpexFlow</div>')
     for s in SITES:
@@ -276,8 +282,12 @@ def card_svc(s, unico=None):
     badge = ""
     if unico is not None:
         badge = f'<span class="badge {"u" if unico else ""}">{"Login único" if unico else "Login próprio"}</span>'
+    if s.get("subs"):
+        acts = "".join(f'<a class="btn{" primary" if i == 0 else ""}" href="{u}" target="_blank" rel="noopener">{html.escape(n.split(" (")[0])} ↗</a>' for i, (n, u) in enumerate(s["subs"]))
+    else:
+        acts = f'<a class="btn primary" href="{s["url"]}" target="_blank" rel="noopener">Abrir ↗</a>'
     return f"""<article class="card svc"><div class="top"><div class="ib">{ico(s['ico'], 22)}</div><h3>{html.escape(s['nome'])}</h3>{badge}</div>
-<p>{html.escape(s['desc'])}</p><div class="cact"><a class="btn primary" href="{s['url']}" target="_blank" rel="noopener">Abrir ↗</a></div></article>"""
+<p>{html.escape(s['desc'])}</p><div class="cact">{acts}</div></article>"""
 
 
 # ---------------------------------------------------------------- build
