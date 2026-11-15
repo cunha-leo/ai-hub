@@ -15,7 +15,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2}
 .shead{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;white-space:nowrap}.brand:hover{text-decoration:none}
 .brand svg{width:30px;height:30px;flex:none}.brand small{color:var(--muted);font-weight:400}
-.snav{flex:1;overflow:auto;padding:4px 10px 12px}
+.snav{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 10px 12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.snav::-webkit-scrollbar{width:8px;height:0}.snav::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}.snav::-webkit-scrollbar-track{background:transparent}.sl{min-width:0}
 .sgroup{margin:14px 0 4px;padding:0 8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .sl{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:var(--text);white-space:nowrap;position:relative}
 .sl:hover{background:var(--panel);text-decoration:none}.sl.on{background:var(--panel);box-shadow:inset 3px 0 0 var(--oxide)}
