@@ -59,8 +59,8 @@ FERRAMENTAS = [
     dict(nome="n8n", url="https://n8n.upexflow.com", ico="flow", unico=False,
          desc="Onde vivem as automações e os fluxos que ligam os sistemas entre si."),
     dict(nome="Evolution", url="https://evolution.upexflow.com", ico="chat", unico=False,
-         subs=[("v2.3.7 (atual)", [("Manager", "https://evolution.upexflow.com/manager"), ("API", "https://evolution.upexflow.com")]), ("v2.4.0 (teste)", [("Manager", "https://evolution24.upexflow.com/manager"), ("API", "https://evolution24.upexflow.com")])],
-         desc="Conexão com o WhatsApp (Evolution API), usada pelas automações."),
+         subs=[("v2.4.0 (principal)", [("Manager", "https://evolution.upexflow.com/manager"), ("API", "https://evolution.upexflow.com")]), ("v2.3.7 (reserva, desligada)", [("Manager", "https://evolutiontst.upexflow.com/manager"), ("API", "https://evolutiontst.upexflow.com")])],
+         desc="Conexão com o WhatsApp (Evolution API), usada pelas automações. A v2.4.0 é a principal; a v2.3.7 fica desligada como reserva."),
     dict(nome="EasyPanel", url="https://vps.upexflow.com", ico="server", unico=False,
          desc="Painel da VPS: serviços, domínios, deploys e logs de tudo o que roda no servidor."),
 ]
