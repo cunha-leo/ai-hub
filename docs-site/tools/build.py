@@ -91,7 +91,7 @@ VPS_PROJETOS = [
              ("evolution-api", "App", "desligado", "Evolution API 2.3.7, a versão anterior. Fica desligada como reserva, para religar se a 2.4 falhar (evolutiontst.upexflow.com)."),
              ("evolution-api-db", "Postgres", "desligado", "Banco da Evolution 2.3.7. Desligado junto com a reserva."),
              ("evolution-api-redis", "Redis", "desligado", "Cache da Evolution 2.3.7. Desligado junto com a reserva."),
-             ("lmsc-db", "Postgres", "ligado", "Banco Postgres sem documentação neste repositório. Finalidade a confirmar antes de qualquer mudança."),
+             ("lmsc-db", "Postgres", "ligado", "Banco Postgres do LMSC (Lexicon Memory Studio Cunha), seu app web para organizar vocabulário em inglês. O código do app está no repositório cunha-leo/lmsc-app (API com Prisma); na VPS roda só o banco."),
          ]),
     dict(nome="upexnote", ico="doc", resumo="O UpexNote, aplicativo pessoal de produtividade (uma das camadas da UpexFlow).",
          servicos=[
