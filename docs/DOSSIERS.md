@@ -42,7 +42,7 @@ Toda vez que um dossiê for **atualizado/retroalimentado**:
 
 ## 4. Espelho no Google Drive (backup)
 
-- Caminho: `My Drive\DocumentsDesktop\03-Life\04-Active Ventures\UpexFlow\ai-hub`
+- Caminho: `My Drive\DocumentsDesktop\02-Life\04-Active Ventures\UpexFlow\Hub-UpexFlow\03-Projetos\ai-hub`
 - Manter a **mesma estrutura**: versão corrente na raiz do domínio; versões antigas em `old/`.
 - O Drive é o backup; a VPS é o armazenamento persistente de trabalho.
 

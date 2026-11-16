@@ -5,7 +5,7 @@
 **Última atualização:** 17 de agosto de 2026
 **Repositório:** `https://github.com/cunha-leo/upexflow-ai-hub` (privado) — **fonte de verdade e sincronização**
 **Raiz local:** `C:\Users\cunha\Projects\upexflow\ai-hub`
-**Documentação de referência:** Google Drive `...\UpexFlow\ai-hub\DeepSeekHarness` (dossiê DOCX + doc MD)
+**Documentação de referência:** Google Drive `...\UpexFlow\Hub-UpexFlow\03-Projetos\ai-hub\DeepSeekHarness` (dossiê DOCX + doc MD)
 
 ---
 
