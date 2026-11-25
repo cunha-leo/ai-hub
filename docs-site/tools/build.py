@@ -126,6 +126,7 @@ UPEXNOTE = [
     dict(slug="produto", titulo="Produto e princípios", ico="layers", desc="Para quem é, o que está entregue e as regras que não mudam."),
     dict(slug="arquitetura", titulo="Arquitetura", ico="zap", desc="Aplicativo, worker local, API central e as prateleiras do produto."),
     dict(slug="transcricao", titulo="Transcrição e motores", ico="bot", desc="Raw e clean, os motores testados e o papel de cada um."),
+    dict(slug="importacao-url", titulo="Importação por URL (YouTube)", ico="flow", desc="Vídeos, legendas existentes, áudio e integração com a Biblioteca."),
     dict(slug="caderno", titulo="Caderno", ico="lib", desc="A camada de edição e estudo: notas, anotações, glossário e exportação."),
     dict(slug="administracao", titulo="Administração", ico="db", desc="Usuários, auditoria, telemetria, suporte e a ferramenta de consulta ao banco."),
     dict(slug="dados", titulo="Dados e privacidade", ico="key", desc="Onde cada dado fica, quem vê o quê e as regras de segurança."),
@@ -542,7 +543,10 @@ def thumbs(items):
         import io
     except ImportError:
         print("aviso: sem playwright/Pillow; cards ficarão sem miniatura"); return
-    exe = next((p for p in ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser") if os.path.exists(p)), None)
+    browsers = ("/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+                r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
+    exe = next((p for p in browsers if os.path.exists(p)), None)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else p.chromium.launch(args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1440, "height": 900})
