@@ -45,13 +45,13 @@
 <h2 id="evidencia-tecnica">Evidência técnica</h2>
 <ul>
 <li>Compilação das duas edições e instaladores NSIS, com hashes de integridade.</li>
-<li>44 testes automatizados Python aprovados e inspeções de segurança da edição Personal.</li>
+<li>46 testes automatizados do worker, dois testes da API para UTF-8 e inspeções de segurança da edição Personal aprovados.</li>
 <li>Catálogos retornados pelo worker instalado/empacotado em ambas as edições; transcrições curtas reais com motores selecionados.</li>
 <li>Geração de documentos estruturados validada em testes curtos com modelos de múltiplos provedores.</li>
 <li>Aprovação visual da Prévia estruturada por Leonardo nas versões Personal e Internal.</li>
 </ul>
 <h2 id="limites-conhecidos-e-proximas-etapas">Limites conhecidos e próximas etapas</h2>
-<p>Ainda estão em aberto <strong>benchmarks comparativos de reuniões longas</strong>, alternância de idiomas, custo real por tokens, latência, alucinações e diarização, além de validações de modelos específicos. <strong>Groq</strong> necessita de chave própria para teste, e <strong>ElevenLabs</strong> está preparado apenas para futuro uso de voz/VSL. A inspeção específica do Suporte no tema Nord e a correção de uma mensagem histórica com caracteres corrompidos também permanecem registradas no backlog; nenhum banco foi reescrito por causa disso.</p>
+<p>Ainda estão em aberto <strong>benchmarks comparativos de reuniões longas</strong>, alternância de idiomas, custo real por tokens, latência, alucinações e diarização, além de validações de modelos específicos. <strong>Groq</strong> necessita de chave própria para teste, e <strong>ElevenLabs</strong> está preparado apenas para futuro uso de voz/VSL. O <strong>BUG-03 do texto histórico corrompido no Suporte foi corrigido</strong> em 26/11/2026 na base ativa de produção, com snapshot privado, trilha de auditoria e teste de leitura pós-gravação. Uma única descrição de chamado foi recuperada; demais registros preservados. Já o título do Suporte no tema Nord tem correção CSS verificada no código, mas ainda depende de aceite visual específico.</p>
 <p>A produção desktop é independente da API central na VPS: este marco não exige migração de base nem alteração de servidores de identidade. O Recovery cumulativo completo, a documentação funcional visual e os instaladores permanecem no repositório <strong>privado</strong> de continuidade (Google Drive do produto), separado do código público.</p>
 <p>O estado vigente do código e o relatório técnico completo estão no <a href="https://github.com/cunha-leo/upexnote">repositório do UpexNote</a>, documento <code>docs/RELEASE_R03_1_FULL_2026-11-26.md</code>.</p><div class="cact" style="margin-top:36px"><a class="btn" href="transcricao.html">← Transcrição e motores</a><a class="btn primary" href="importacao-url.html">Importação por URL (YouTube) →</a></div></article></div></div></main><footer><div class="frame">UpexFlow · biblioteca provisória de peças visuais e documentação. Acesso protegido por login único.</div></footer></div><script>(function(){var d=document.documentElement;
 function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}

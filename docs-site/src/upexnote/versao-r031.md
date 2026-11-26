@@ -20,14 +20,14 @@ O catálogo mistura motores especializados e modelos multimodais **quando suport
 ## Evidência técnica
 
 - Compilação das duas edições e instaladores NSIS, com hashes de integridade.
-- 44 testes automatizados Python aprovados e inspeções de segurança da edição Personal.
+- 46 testes automatizados do worker, dois testes da API para UTF-8 e inspeções de segurança da edição Personal aprovados.
 - Catálogos retornados pelo worker instalado/empacotado em ambas as edições; transcrições curtas reais com motores selecionados.
 - Geração de documentos estruturados validada em testes curtos com modelos de múltiplos provedores.
 - Aprovação visual da Prévia estruturada por Leonardo nas versões Personal e Internal.
 
 ## Limites conhecidos e próximas etapas
 
-Ainda estão em aberto **benchmarks comparativos de reuniões longas**, alternância de idiomas, custo real por tokens, latência, alucinações e diarização, além de validações de modelos específicos. **Groq** necessita de chave própria para teste, e **ElevenLabs** está preparado apenas para futuro uso de voz/VSL. A inspeção específica do Suporte no tema Nord e a correção de uma mensagem histórica com caracteres corrompidos também permanecem registradas no backlog; nenhum banco foi reescrito por causa disso.
+Ainda estão em aberto **benchmarks comparativos de reuniões longas**, alternância de idiomas, custo real por tokens, latência, alucinações e diarização, além de validações de modelos específicos. **Groq** necessita de chave própria para teste, e **ElevenLabs** está preparado apenas para futuro uso de voz/VSL. O **BUG-03 do texto histórico corrompido no Suporte foi corrigido** em 26/11/2026 na base ativa de produção, com snapshot privado, trilha de auditoria e teste de leitura pós-gravação. Uma única descrição de chamado foi recuperada; demais registros preservados. Já o título do Suporte no tema Nord tem correção CSS verificada no código, mas ainda depende de aceite visual específico.
 
 A produção desktop é independente da API central na VPS: este marco não exige migração de base nem alteração de servidores de identidade. O Recovery cumulativo completo, a documentação funcional visual e os instaladores permanecem no repositório **privado** de continuidade (Google Drive do produto), separado do código público.
 
