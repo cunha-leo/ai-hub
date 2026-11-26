@@ -1,5 +1,7 @@
 # Transcrição e motores
 
+**Atualização de 26/11/2026:** o UpexNote passou a oferecer **13 modelos de transcrição em seis provedores**, em dois seletores dependentes: Provedor → Modelo. Os recomendados aparecem primeiro, seguidos das alternativas compatíveis, com descrição dinâmica e estado de teste. Além de AssemblyAI, OpenAI e Deepgram, o catálogo inclui opções de Groq (dependem de chave própria), Gemini com entrada de áudio e xAI/Grok Voice Transcribe. Os benchmarks históricos abaixo permanecem válidos para os modelos e gravações com que foram executados, mas não homologam todos os novos modelos. Veja [Release R03.1 FULL](versao-r031.html).
+
 ## Dois arquivos por transcrição
 
 Ao concluir, o UpexNote salva dois arquivos `.txt`:

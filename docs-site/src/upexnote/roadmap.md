@@ -1,5 +1,7 @@
 # Roadmap
 
+**Checkpoint 26/11/2026:** Personal e Internal com seleção BYOK multimodelos e Prévia estruturada visualmente aprovada. A biblioteca oferece 13 modelos de formatação/5 provedores; a transcrição, 13 modelos/6 provedores. Continuam futuros o chat com IA no Caderno, síntese de voz/VSL, tradução e benchmarks longos; Groq exige chave própria. [Estado R03.1 FULL](versao-r031.html).
+
 O repositório organiza o futuro em frentes com estados controlados. Esta página resume o que está entregue, o que está na fila e o que é só ideia. A fonte completa é o arquivo de validação e roadmap do repositório.
 
 ## Estados de uma frente
