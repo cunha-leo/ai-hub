@@ -12,7 +12,7 @@ A Web já contém quatro ambientes operacionais: Transcrever (importação RAW t
 
 A API inicial FastAPI/SQLAlchemy implementa autenticação em conta de desenvolvimento, sessão revogável em cookie HttpOnly, proteção CSRF, isolamento por workspace e tipos de conhecimento independentes. Operações `operation_id` idempotentes e versões por entidade permitem detectar conflitos, exclusões lógicas e recuperar deltas por cursor. RAW não pode ser atualizado; CLEAN/preview/nota têm lin. de origem e vida própria.
 
-A arquitetura de execução usa PostgreSQL; **os testes automatizados atuais rodaram em SQLite isolado**, pois o Docker/PostgreSQL de teste real não estava disponível nesta sessão. A aplicação Web usa cache de memória React Query (30s), invalidado ao sair/trocar de conta, e polling de alterações incremental. Não supor que a sincronização Desktop→Web já está funcionando: a bridge SQLite/outbox ainda é pendência.
+A arquitetura de execução usa PostgreSQL. A primeira migração **Alembic `0f0c6b96dbd0`** foi versionada no repo Web, aplicada em SQLite sintético e validada com `alembic check` (sem diferenças de schema). **PostgreSQL 17 real continua pendente**, pois o daemon Docker local não estava disponível nesta sessão. A aplicação Web usa cache de memória React Query (30s), invalidado ao sair/trocar de conta, e polling de alterações incremental. Não supor que a sincronização Desktop→Web já está funcionando: a bridge SQLite/outbox ainda é pendência.
 
 ## Proteção da mídia e privacidade
 
