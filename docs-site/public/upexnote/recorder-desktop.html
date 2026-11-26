@@ -10,6 +10,8 @@
 <ul>
 <li><a href="#objetivo">Objetivo</a></li>
 <li><a href="#como-o-fluxo-esta-sendo-construido">Como o fluxo está sendo construído</a></li>
+<li><a href="#modos-de-gravacao-e-vozes">Modos de gravação e vozes</a></li>
+<li><a href="#selecao-de-microfones-fones-e-caixas-no-windows">Seleção de microfones, fones e caixas no Windows</a></li>
 <li><a href="#arquitetura-e-privacidade">Arquitetura e privacidade</a></li>
 <li><a href="#evidencias-e-limites">Evidências e limites</a></li>
 </ul>
@@ -26,6 +28,40 @@
 <li>Quando autorizado, abrir o pipeline de transcrição já existente, selecionar <strong>Provedor → Modelo</strong> e enviar o arquivo ao fornecedor STT por iniciativa do usuário.</li>
 <li>Reutilizar RAW/CLEAN, sínteses e Cadernos existentes, sem criar um segundo arquivo de transcrições.</li>
 </ol>
+<h2 id="modos-de-gravacao-e-vozes">Modos de gravação e vozes</h2>
+<table>
+<thead>
+<tr>
+<th>Seleção</th>
+<th>Uso</th>
+<th>Áudio capturado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Só computador</strong></td>
+<td>Lives, aulas, vídeos</td>
+<td>Apenas áudio reproduzido pela saída do Windows (loopback); não abre o microfone</td>
+</tr>
+<tr>
+<td><strong>Só microfone</strong></td>
+<td>Ditados, conversas presenciais</td>
+<td>Microfone e pessoas que estiverem audíveis no ambiente</td>
+</tr>
+<tr>
+<td><strong>Reunião: ambos</strong></td>
+<td>Chamadas com participantes remotos</td>
+<td>Microfone local + áudio de saída do Windows; além do arquivo combinado para o pipeline atual, gera WAVs separados para cada fonte</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Separar a origem não identifica automaticamente a pessoa.</strong> Para atribuir falas a Participante 1, 2 ou 3 dentro de uma mesma fonte, será necessária diarização de falantes com motor compatível, etapas de validação e correção manual de nomes. Essa capacidade ainda não está implementada/homologada. O sincronismo dos dois dispositivos, sobreposição de falas, eco e troca de fones também requerem ensaios físicos.</p>
+<p>Os arquivos de áudio continuam <strong>somente locais</strong>; somente conhecimento derivado poderá fazer parte da futura sincronização SaaS, nunca os originais.</p>
+<h2 id="selecao-de-microfones-fones-e-caixas-no-windows">Seleção de microfones, fones e caixas no Windows</h2>
+<p>O Recorder em desenvolvimento já dispõe de seletores separados para <strong>microfone de entrada</strong> e <strong>dispositivo de saída/loopback</strong>. Cada um permite seguir o <strong>padrão do Windows ao iniciar a gravação</strong>, ou escolher explicitamente um endpoint conectado (microfone integrado, fone com fio, headset USB/Bluetooth, caixas externas e dispositivos virtuais expostos pelo Windows). A lista pode ser atualizada; não altera as configurações de áudio do próprio Windows.</p>
+<p>Se o usuário trocar de fones ou microfone <strong>durante</strong> uma sessão, o comportamento inicial prioriza a integridade: detecta desconexão ou mudança do endpoint padrão, interrompe a captura e preserva o material já escrito, sem mudar silenciosamente de fonte. <strong>Ainda não há transferência automática contínua entre dispositivos sem perda</strong>, especialmente entre perfis Bluetooth.</p>
+<p>Alguns apps de reunião escolhem microfone ou alto-falante independentemente do padrão do Windows. Nesse caso, o usuário deve apontar no Recorder o mesmo dispositivo utilizado pelo aplicativo. O loopback captura a <strong>saída selecionada</strong>, não todas as saídas simultaneamente.</p>
+<p>Os testes automatizados Rust Personal e Internal agora somam <strong>nove casos aprovados por edição</strong>, incluindo enumeração somente-leitura dos endpoints presentes, rejeição de IDs inválidos e separação de faixas de áudio. Ainda falta verificar na prática as combinações de headset P2/USB/Bluetooth, caixas externas, mudança de perfil, eco e sincronização.</p>
 <h2 id="arquitetura-e-privacidade">Arquitetura e privacidade</h2>
 <p>A captura usa Tauri/Rust + WASAPI (CPAL), sem rede para gravar. SQLite mantém sessões e vínculo com resultados. O ícone da bandeja e o balão apenas controlam o motor do aplicativo. A transcrição por IA é separada, depende de consentimento e segue as condições de retenção do fornecedor escolhido.</p>
 <p>Futuramente o Premium Web+Desktop sincronizará <strong>conteúdo derivado e organização</strong>, não áudio/vídeo original, nem caminhos locais como arquivos acessíveis no navegador. API HTTPS, cache e sincronização incremental pertencem ao projeto posterior do SaaS, ainda não implementado.</p>
