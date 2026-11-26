@@ -127,6 +127,7 @@ UPEXNOTE = [
     dict(slug="arquitetura", titulo="Arquitetura", ico="zap", desc="Aplicativo, worker local, API central e as prateleiras do produto."),
     dict(slug="transcricao", titulo="Transcrição e motores", ico="bot", desc="Raw e clean, os motores testados e o papel de cada um."),
     dict(slug="versao-r031", titulo="Release R03.1 FULL", ico="doc", desc="Personal/Internal, catálogo multimodelos, validações e limites de 26/11/2026."),
+    dict(slug="recorder-desktop", titulo="Recorder Desktop · em desenvolvimento", ico="flow", desc="Captura local, recuperabilidade, bandeja Windows e balão flutuante; R04 ainda não homologado."),
     dict(slug="importacao-url", titulo="Importação por URL (YouTube)", ico="flow", desc="Vídeos, legendas existentes, áudio e integração com a Biblioteca."),
     dict(slug="caderno", titulo="Caderno", ico="lib", desc="A camada de edição e estudo: notas, anotações, glossário e exportação."),
     dict(slug="administracao", titulo="Administração", ico="db", desc="Usuários, auditoria, telemetria, suporte e a ferramenta de consulta ao banco."),
