@@ -1,61 +1,92 @@
-# UpexFlow — ai-hub
+# UpexFlow AI Hub
 
-Infraestrutura do **DeepSeek Harness (dsh)** na VPS Hostinger, com porta de login
-(Authelia) e autenticação de dois fatores (2FA).
+> **Infraestrutura de acesso seguro, execução remota e integração de ferramentas de inteligência artificial.**
 
-> Repositório **privado**. As configs reais com segredos **não** estão aqui —
-> apenas versões `.example` com placeholders (ver `.gitignore`).
+**Linux VPS · Docker · EasyPanel · Traefik · Authelia · 2FA · DeepSeek Harness · Git**
 
-## 📚 Documentação e orquestração
+[Arquitetura](#arquitetura) · [Ambientes](#tecnologias-e-ambientes) · [Benefícios](#capacidades-e-benefícios) · [Documentação](#documentação-técnica)
 
-**Qualquer IA, agente ou pessoa que for trabalhar neste repositório deve começar por:**
+O AI Hub é uma fundação de infraestrutura do ecossistema UpexFlow. Seu primeiro serviço é o DeepSeek Harness (dsh), uma interface de agente executada em servidor remoto, protegida por autenticação de dois fatores e conectada a modelos de IA por API.
 
-```
-docs/CONTEXT_ORCHESTRATION.md   → porta única de entrada (ordem/profundidade de leitura)
-docs/PROJECT_CONTEXT.md         → contexto vivo do projeto (estado + decisões)
-docs/FEATURE_VALIDATION_AND_ROADMAP.md → frentes + roadmap
-docs/DEPLOY.md                  → guia de deploy/operação
-```
-
-> Instrução padrão: **"Leia `docs/CONTEXT_ORCHESTRATION.md` e siga integralmente suas coordenadas antes de agir."**
-
-## Componentes
-
-| Pasta | O que é |
-|---|---|
-| `dsh/` | Dockerfile do DeepSeek Harness (com proxy TCP interno) |
-| `authelia/` | Config do portão de login (`.example`, sem segredos) |
-| `traefik/` | Rotas do Traefik (domínios + forward-auth) |
-| `scripts/` | Scripts de setup/histórico da montagem |
-| `docs/` | Orquestração + contexto + roadmap + deploy |
+A VPS hospeda a interface, execução e armazenamento de sessão; a inferência do modelo ocorre no provedor externo. Não se trata de hospedar o modelo DeepSeek localmente nem de um modelo de IA desenvolvido do zero.
 
 ## Arquitetura
 
 ```mermaid
-flowchart LR
-    U[Você] -->|HTTPS| T[Traefik]
-    T -->|deepseek.upexflow.com| A[Authelia - 2FA]
-    A -->|autenticado?| D[dsh - DeepSeek Harness]
-    D -->|API key| DS[DeepSeek V4 na nuvem]
-    T -->|authai.upexflow.com| P[Portal de login Authelia]
+flowchart TB
+    U["Usuário / navegador"] -->|HTTPS| T["Traefik • proxy reverso"]
+    T -->|Verificar acesso| A["Authelia • autenticação e 2FA"]
+    A -->|Acesso autorizado| T
+    T -->|HTTP / WebSocket| D["DeepSeek Harness"]
+    D <--> V[("Volume persistente")]
+    D -->|API HTTPS| M["Modelo de IA • provedor externo"]
+    subgraph H["VPS Linux • Docker / EasyPanel"]
+      T
+      A
+      D
+      V
+    end
+    G["GitHub • versionamento"] -. "Entrega controlada" .-> H
+    classDef primary fill:#0e7490,color:#fff,stroke:#155e75
+    class T,A,D primary
 ```
+O proxy controla o encaminhamento, a autenticação valida o acesso e o Harness oferece a interface e o ambiente de trabalho. Os serviços permanecem separados por responsabilidade.
 
-- **Casca** (interface + execução + arquivos): roda na VPS.
-- **Cérebro** (modelo): API DeepSeek na nuvem (a VPS só orquestra).
+## Capacidades e benefícios
 
-## URLs
+| Capacidade | Benefício |
+| --- | --- |
+| Acesso remoto protegido | Utilização de ferramentas sem expor diretamente serviços internos. |
+| Authelia e 2FA | Camada de autenticação reutilizável com segundo fator. |
+| Traefik e HTTPS | Roteamento por domínio e proteção do tráfego. |
+| Harness com sessão persistente | Continuidade do ambiente de trabalho no servidor. |
+| APIs de modelos | Separação entre execução local/remota e inferência no provedor. |
+| Git/GitHub e Remote-SSH | Versionamento, manutenção remota e documentação de decisões. |
 
-| URL | Função |
-|---|---|
-| `https://deepseek.upexflow.com` | O app (DeepSeek Harness) — exige login + 2FA |
-| `https://authai.upexflow.com` | Tela de login / reset de senha |
+## Tecnologias e ambientes
 
-## Deploy
+| Camada | Ferramentas |
+| --- | --- |
+| Infraestrutura | VPS Hostinger, Linux, Docker, EasyPanel |
+| Rede e acesso | DNS, domínios, HTTPS, Traefik, Authelia, TOTP/WebAuthn |
+| Agente | DeepSeek Harness (dsh), API DeepSeek; adaptadores de outros provedores suportados pelo Harness |
+| Desenvolvimento | VS Code, Remote-SSH, Git/GitHub, arquivos de configuração versionados |
+| Persistência | Volumes Docker, configurações e dados de sessão protegidos |
 
-Veja [`docs/DEPLOY.md`](docs/DEPLOY.md) para o passo a passo completo.
+## Fluxo de operação
+
+```mermaid
+flowchart LR
+    A["Abrir interface"] --> B["Autenticação"]
+    B --> C{"Acesso permitido?"}
+    C -->|Sim| D["Sessão do agente"]
+    D --> E["API do modelo"]
+    E --> D
+    C -->|Não| F["Acesso bloqueado"]
+```
+A montagem e o teste de ponta a ponta do Harness foram registrados em agosto de 2026. A documentação posterior registra evolução da biblioteca de documentação privada e possibilidades multi-provedor; um gateway unificado de modelos permanece uma possibilidade, não uma entrega anunciada.
+
+## Documentação técnica
+
+- [Contexto do projeto](docs/PROJECT_CONTEXT.md)
+- [Orquestração documental](docs/CONTEXT_ORCHESTRATION.md)
+- [Validação e roadmap](docs/FEATURE_VALIDATION_AND_ROADMAP.md)
+- [Orientações de implantação](docs/DEPLOY.md)
+
+| Diretório | Responsabilidade |
+| --- | --- |
+| `dsh/` | Empacotamento do Harness e proxy interno |
+| `authelia/` | Exemplos de configuração de autenticação |
+| `traefik/` | Configuração de roteamento |
+| `scripts/` | Automação e histórico de configuração |
+| `docs/` | Arquitetura, contexto, decisões e operação |
 
 ## Segurança
 
-- Segredos reais ficam em `/root/.secrets/` e `/root/authelia/config/` na VPS (fora do Git).
-- Antes de reutilizar qualquer config `.example`, gere os segredos com `openssl rand -hex 32`
-  e o hash de senha com `authelia crypto hash generate argon2 --random`.
+As credenciais reais e os dados de sessão não fazem parte desta apresentação. O acesso aos serviços é restrito a usuários autorizados. Configurações de exemplo não devem ser utilizadas em produção sem revisão. A publicação temporária do repositório não libera acesso ao ambiente.
+
+---
+
+**Projeto de Leonardo Cunha** · Integração de ferramentas existentes, arquitetura de implantação, configuração assistida por IA, segurança e validação.
+
+[UpexFlow](https://upexflow.com/) · [LinkedIn](https://www.linkedin.com/in/cunha-leo/)
